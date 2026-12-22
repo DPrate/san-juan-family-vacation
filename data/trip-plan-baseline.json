@@ -1,0 +1,152 @@
+{
+  "version": 14,
+  "masterBudget": 6000,
+  "bioMode": "self",
+  "choices": {
+    "snorkel": "both",
+    "osj": "diy",
+    "elYunque": "standard",
+    "spa": "direct",
+    "boys": "mixology"
+  },
+  "applyAirlineCredit": false,
+  "activities": [
+    {
+      "id": "snorkel_guide",
+      "checked": true
+    },
+    {
+      "id": "snorkel_diy",
+      "checked": true
+    },
+    {
+      "id": "bio_bay",
+      "checked": true
+    },
+    {
+      "id": "osj_forts",
+      "checked": true
+    },
+    {
+      "id": "el_yunque",
+      "checked": true
+    },
+    {
+      "id": "girls_spa",
+      "checked": true
+    },
+    {
+      "id": "boys_bacardi",
+      "checked": true
+    },
+    {
+      "id": "food_walk",
+      "checked": true
+    },
+    {
+      "id": "cove_beach",
+      "checked": true
+    },
+    {
+      "id": "fishing_opt",
+      "checked": false
+    },
+    {
+      "id": "big_night_osj",
+      "checked": false
+    }
+  ],
+  "dinner": {
+    "restaurant": "vianda",
+    "apps": 2,
+    "drinksPerAdult": 3,
+    "mocktails": 2,
+    "entreeTier": "standard",
+    "desserts": 2,
+    "tipPct": 20,
+    "applyResy": true
+  },
+  "transit": {
+    "mode": "uber",
+    "dailyRate": 75,
+    "parkType": "self",
+    "uberBuffer": 0
+  },
+  "todos": {
+    "vianda_drink": {
+      "done": true,
+      "actual": null,
+      "note": ""
+    },
+    "vianda_mock": {
+      "done": true,
+      "actual": null,
+      "note": ""
+    },
+    "resy_enroll": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "vianda_park": {
+      "done": true,
+      "actual": null,
+      "note": ""
+    },
+    "casita_dessert": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "snorkel_guide": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "snorkel_diy": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "bio_bay": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "el_yunque": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "girls_spa": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "boys_bacardi": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "food_walk": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "cove_beach": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "rental_day": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    },
+    "room2_bfast": {
+      "done": false,
+      "actual": null,
+      "note": ""
+    }
+  }
+}

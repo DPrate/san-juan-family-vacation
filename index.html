@@ -1,0 +1,2938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>San Juan Family Vacation Deck — v16 (Prate Crew • Jan 30 – Feb 4, 2027)</title>
+<style>
+  :root {
+    --bg: #0b1320;
+    --bg-elev: #111d30;
+    --card: #16243b;
+    --card-soft: #1b2c47;
+    --line: rgba(255,255,255,0.10);
+    --line-strong: rgba(255,255,255,0.20);
+    --text: #f3f7fc;
+    --muted: #a6b7d0;
+    --dim: #7c90ae;
+    --aqua: #2dd4bf;
+    --aqua-bg: rgba(45,212,191,0.13);
+    --coral: #fb7185;
+    --coral-bg: rgba(251,113,133,0.14);
+    --amber: #fbbf24;
+    --amber-bg: rgba(251,191,36,0.14);
+    --orange: #fb923c;
+    --orange-bg: rgba(251,146,60,0.16);
+    --green: #4ade80;
+    --green-bg: rgba(74,222,128,0.14);
+    --sky: #38bdf8;
+    --sky-bg: rgba(56,189,248,0.14);
+    --purple: #c084fc;
+    --purple-bg: rgba(192,132,252,0.14);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --shadow: 0 12px 32px rgba(0,0,0,0.35);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); line-height: 1.48;
+    min-height: 100vh;
+  }
+  a { color: var(--sky); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px;
+    font-size: 0.9em; color: #e0f2fe; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  /* Top App Bar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 18px;
+    background: rgba(11,19,32,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; }
+  .brand-pill {
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    color: #06212b; font-size: 0.72rem; font-weight: 800; padding: 3px 8px;
+    border-radius: 999px; letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hud-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.78rem; }
+  .hud-pill {
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong);
+    background: var(--bg-elev); color: var(--muted); white-space: nowrap;
+  }
+  .hud-pill.clickable { cursor: pointer; transition: 0.15s; }
+  .hud-pill.clickable:hover { filter: brightness(1.12); }
+  .hud-pill strong { color: var(--text); }
+  .hud-pill.ok { border-color: rgba(74,222,128,0.45); background: var(--green-bg); color: #bbf7d0; }
+  .hud-pill.warn { border-color: rgba(251,191,36,0.5); background: var(--amber-bg); color: #fde68a; }
+  .hud-pill.todo { border-color: rgba(251,146,60,0.65); background: var(--orange-bg); color: #fed7aa; border-style: dashed; }
+  .hud-pill.over { border-color: rgba(251,113,133,0.55); background: var(--coral-bg); color: #fecdd3; }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--line-strong); background: var(--card); color: var(--text);
+    padding: 6px 11px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn:hover { background: var(--card-soft); border-color: rgba(255,255,255,0.32); }
+  .btn.primary { background: linear-gradient(135deg, #0ea5e9, #14b8a6); color: #052029; border: none; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.amber { background: var(--amber-bg); border-color: rgba(251,191,36,0.45); color: #fde68a; }
+  .btn.orange { background: var(--orange-bg); border-color: rgba(251,146,60,0.55); color: #fed7aa; }
+  .btn.danger { background: var(--coral-bg); border-color: rgba(251,113,133,0.45); color: #fecdd3; }
+  .btn.sm { padding: 4px 8px; font-size: 0.74rem; }
+
+  /* Progress / Slide Navigation */
+  .deck-wrap { max-width: 1200px; margin: 0 auto; padding: 18px 16px 96px; }
+  .slide { display: none; animation: fadeIn 0.2s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-header {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+    margin-bottom: 18px; flex-wrap: wrap;
+  }
+  .kicker {
+    font-size: 0.73rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--aqua); margin-bottom: 4px;
+  }
+  h1 { margin: 0; font-size: clamp(1.55rem, 3.2vw, 2.3rem); line-height: 1.15; letter-spacing: -0.02em; }
+  h2 { margin: 0; font-size: clamp(1.3rem, 2.5vw, 1.85rem); line-height: 1.2; letter-spacing: -0.015em; }
+  h3 { margin: 0 0 8px; font-size: 1.02rem; font-weight: 700; }
+  h4 { margin: 0 0 6px; font-size: 0.9rem; font-weight: 700; color: var(--sky); }
+  .subtitle { color: var(--muted); font-size: 0.94rem; margin-top: 6px; max-width: 820px; }
+
+  /* Signage Badges */
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px; border-radius: 999px; font-size: 0.69rem; font-weight: 800;
+    letter-spacing: 0.05em; text-transform: uppercase; border: 1px solid transparent; white-space: nowrap;
+  }
+  .tag.confirmed { background: var(--green-bg); color: #86efac; border-color: rgba(74,222,128,0.4); }
+  .tag.decision { background: var(--amber-bg); color: #fde68a; border-color: rgba(251,191,36,0.5); }
+  .tag.todo { background: var(--orange-bg); color: #fed7aa; border-color: rgba(251,146,60,0.7); border-style: dashed; }
+  .tag.perk { background: var(--sky-bg); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+  .tag.split { background: var(--purple-bg); color: #e9d5ff; border-color: rgba(192,132,252,0.45); }
+  .tag.warn { background: var(--coral-bg); color: #fda4af; border-color: rgba(251,113,133,0.45); }
+  .tag.locked { background: var(--aqua-bg); color: #99f6e4; border-color: rgba(45,212,191,0.45); }
+
+  /* Grid & Cards */
+  .grid { display: grid; gap: 14px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 980px) { .g5 { grid-template-columns: repeat(3, minmax(0,1fr)); } .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 760px) { .g2, .g3, .g4, .g5 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow);
+  }
+  .card.soft { background: var(--bg-elev); box-shadow: none; }
+  .card.highlight { border-color: rgba(45,212,191,0.5); background: linear-gradient(180deg, rgba(45,212,191,0.08), var(--card) 55%); }
+  .card.amber-border { border-color: rgba(251,191,36,0.5); }
+  .card.orange-border { border-color: rgba(251,146,60,0.65); border-style: dashed; }
+  .card.coral-border { border-color: rgba(251,113,133,0.5); }
+  .card.green-border { border-color: rgba(74,222,128,0.45); }
+  .card.sky-border { border-color: rgba(56,189,248,0.45); }
+
+  .kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dim); font-weight: 700; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 3px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 0.77rem; color: var(--muted); margin-top: 3px; }
+  .ok-txt { color: var(--green); }
+  .amber-txt { color: var(--amber); }
+  .orange-txt { color: var(--orange); }
+  .coral-txt { color: var(--coral); }
+  .aqua-txt { color: var(--aqua); }
+  .sky-txt { color: var(--sky); }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(circle at 88% 12%, rgba(45,212,191,0.22), transparent 44%),
+                radial-gradient(circle at 14% 86%, rgba(56,189,248,0.20), transparent 42%),
+                var(--card);
+    border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px;
+    box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.87rem;
+    border-left: 4px solid var(--sky); background: rgba(56,189,248,0.09); margin-top: 12px;
+  }
+  .callout.amber { border-left-color: var(--amber); background: rgba(251,191,36,0.09); }
+  .callout.orange { border-left-color: var(--orange); background: rgba(251,146,60,0.10); }
+  .callout.green { border-left-color: var(--green); background: rgba(74,222,128,0.09); }
+  .callout.coral { border-left-color: var(--coral); background: rgba(251,113,133,0.10); }
+  .callout.purple { border-left-color: var(--purple); background: rgba(192,132,252,0.10); }
+  .callout strong { color: #fff; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { color: var(--dim); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 800; background: rgba(0,0,0,0.16); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  tr.todo-done td { opacity: 0.72; }
+  tr.todo-open { background: rgba(251,146,60,0.03); }
+
+  /* Lists */
+  ul.clean { margin: 6px 0 0; padding-left: 18px; font-size: 0.88rem; color: var(--muted); }
+  ul.clean li { margin-bottom: 5px; }
+  ul.clean strong { color: var(--text); }
+
+  /* Controls & Toggles */
+  .toggle-group { display: inline-flex; background: var(--bg); padding: 4px; border-radius: 10px; border: 1px solid var(--line-strong); gap: 4px; flex-wrap: wrap; }
+  .toggle-btn {
+    border: none; background: transparent; color: var(--muted); padding: 7px 12px;
+    border-radius: 7px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+  }
+  .toggle-btn.active { background: var(--sky); color: #052029; }
+  .toggle-btn.active-coral { background: var(--coral); color: #2b0610; }
+  .toggle-btn.active-aqua { background: var(--aqua); color: #04211d; }
+
+  .control-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 0; border-bottom: 1px dashed var(--line); flex-wrap: wrap;
+  }
+  .control-row:last-child { border-bottom: none; }
+  .control-row label { font-size: 0.86rem; font-weight: 600; color: var(--text); }
+  .control-meta { font-size: 0.75rem; color: var(--muted); display: block; font-weight: 400; }
+  input[type="range"] { accent-color: var(--aqua); width: 150px; cursor: pointer; }
+  select, input[type="number"], input[type="text"] {
+    background: var(--bg); border: 1px solid var(--line-strong); color: var(--text);
+    padding: 5px 8px; border-radius: 7px; font-size: 0.84rem;
+  }
+  input[type="number"]:focus, input[type="text"]:focus, select:focus {
+    outline: none; border-color: var(--aqua);
+  }
+  .inline-input {
+    width: 82px; text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .note-input {
+    width: 100%; min-width: 160px; font-size: 0.78rem; padding: 5px 7px;
+  }
+
+  /* Checkable Activity Cards */
+  .act-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 12px; border-radius: var(--radius-sm);
+    background: var(--bg-elev); border: 1px solid var(--line);
+    transition: 0.15s;
+  }
+  .act-item.checked { border-color: rgba(45,212,191,0.45); background: rgba(45,212,191,0.06); }
+  .act-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--aqua); margin-top: 2px; cursor: pointer; flex-shrink: 0; }
+  .act-body { flex: 1; min-width: 0; }
+  .act-title { font-weight: 700; font-size: 0.91rem; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .act-price { font-variant-numeric: tabular-nums; font-weight: 800; color: var(--aqua); white-space: nowrap; }
+  .act-desc { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
+  .act-link { font-size: 0.73rem; font-weight: 700; margin-top: 5px; display: inline-block; cursor: pointer; color: var(--sky); }
+
+  /* Wallet Meter */
+  .meter { height: 9px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; margin: 7px 0; }
+  .meter > div { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+  /* Timeline / Days */
+  .day-card { background: var(--bg-elev); border: 1px solid var(--line); border-radius: 12px; padding: 13px; }
+  .day-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  .day-num { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--aqua); letter-spacing: 0.06em; }
+
+  /* Persistent Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: rgba(11,19,32,0.95); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding: 9px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .progress-track { flex: 1; max-width: 520px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--sky), var(--aqua)); width: 0%; transition: width 0.2s ease; }
+  .slide-counter { font-size: 0.78rem; color: var(--muted); font-weight: 700; min-width: 72px; text-align: center; }
+
+  /* Jump Drawer */
+  .drawer-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 80;
+  }
+  .drawer-backdrop.open { display: flex; justify-content: flex-end; }
+  .drawer {
+    width: min(390px, 92vw); background: var(--bg-elev); height: 100%; overflow-y: auto;
+    border-left: 1px solid var(--line-strong); padding: 18px;
+  }
+  .jump-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; padding: 9px 11px; margin-bottom: 6px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 9px;
+    color: var(--text); cursor: pointer; font-size: 0.84rem;
+  }
+  .jump-item.active { border-color: var(--aqua); background: rgba(45,212,191,0.10); }
+  .jump-num { font-size: 0.72rem; font-weight: 800; color: var(--aqua); min-width: 22px; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 68px; right: 16px; z-index: 95;
+    background: #0f2922; border: 1px solid rgba(74,222,128,0.55); color: #d1fae5;
+    padding: 9px 14px; border-radius: 9px; font-size: 0.82rem; font-weight: 600;
+    box-shadow: var(--shadow); display: none;
+  }
+  .toast.show { display: block; animation: fadeIn 0.2s ease; }
+
+  .discord-box {
+    background: #0c1423; border: 1px solid var(--line-strong); border-radius: 10px;
+    padding: 12px; font-size: 0.83rem; white-space: pre-wrap; color: #dbeafe;
+  }
+
+  .small-note { font-size: 0.75rem; color: var(--dim); margin-top: 8px; }
+  .mt-12 { margin-top: 12px; }
+  .mt-16 { margin-top: 16px; }
+  .mb-8 { margin-bottom: 8px; }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.68);
+    z-index: 90; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--bg-elev); border: 1px solid var(--line-strong); border-radius: 14px;
+    width: min(560px, 100%); padding: 18px; box-shadow: var(--shadow);
+  }
+  textarea.json-box {
+    width: 100%; height: 220px; background: var(--bg); color: #d1fae5;
+    border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+  }
+
+
+  /* Live Decision Bar on Deep-Dive Slides */
+  .decision-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: linear-gradient(90deg, rgba(14,165,233,0.12), rgba(45,212,191,0.10));
+    border: 1px solid rgba(45,212,191,0.40); border-radius: var(--radius-sm);
+    padding: 10px 14px; margin-bottom: 14px; font-size: 0.84rem;
+  }
+  .decision-strip .ds-metrics { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .decision-strip .ds-item { color: var(--muted); white-space: nowrap; }
+  .decision-strip .ds-item strong { color: var(--text); }
+  .decision-strip .ds-item.over strong { color: var(--coral); }
+  .decision-strip .ds-item.ok strong { color: var(--green); }
+  .decision-strip .ds-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .card.selectable { cursor: pointer; transition: 0.16s ease; }
+  .card.selectable:hover { border-color: rgba(45,212,191,0.55); transform: translateY(-1px); }
+  .card.selected-choice {
+    border-color: var(--aqua) !important;
+    background: linear-gradient(180deg, rgba(45,212,191,0.12), var(--card) 58%) !important;
+    box-shadow: 0 0 0 1px rgba(45,212,191,0.35), var(--shadow);
+  }
+  .choice-indicator {
+    font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+    color: var(--aqua); margin-left: auto;
+  }
+  .choice-pill-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+
+  /* Master Budgeteer Charts */
+  .stacked-bar {
+    display: flex; width: 100%; height: 30px; border-radius: 9px; overflow: hidden;
+    background: rgba(255,255,255,0.06); border: 1px solid var(--line-strong); margin: 10px 0;
+  }
+  .stacked-seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 800; color: #051622; overflow: hidden;
+    white-space: nowrap; transition: width 0.25s ease; min-width: 0;
+    border-right: 2px solid #0b1320;
+  }
+  .stacked-seg:last-child { border-right: none; }
+  .legend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 8px; margin-top: 10px; }
+  .legend-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 7px 10px; border-radius: 8px; background: var(--bg-elev); border: 1px solid var(--line);
+    font-size: 0.8rem;
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .hbar-row { margin-bottom: 9px; }
+  .hbar-row:last-child { margin-bottom: 0; }
+  .hbar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 0.82rem; margin-bottom: 3px; }
+  .hbar-track { width: 100%; height: 12px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+  .donut-wrap { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+
+
+  .hud-pill.value-pill {
+    border-color: rgba(192,132,252,0.55); background: var(--purple-bg); color: #e9d5ff;
+  }
+  .hud-pill.value-pill strong { color: #f5f3ff; }
+  .cheatsheet-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 8px 0 12px;
+  }
+  @media (max-width: 600px) { .cheatsheet-grid { grid-template-columns: 1fr; } }
+  .cs-item {
+    background: var(--bg-elev); border: 1px solid var(--line); border-radius: 8px;
+    padding: 7px 9px; font-size: 0.77rem; line-height: 1.35;
+  }
+  .cs-item .cs-lbl { font-size: 0.65rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dim); }
+  .cs-item .cs-val { color: var(--text); font-weight: 600; margin-top: 2px; word-break: break-word; }
+  .changelog-box {
+    background: var(--bg-elev); border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 13px; margin-top: 10px;
+  }
+  .changelog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+
+
+  /* Quick-Jump Segmented Progress Bar (16 distinct numbered bars) */
+  .progress-track-segs {
+    flex: 1;
+    max-width: 720px;
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 4px;
+    align-items: center;
+  }
+  .prog-seg {
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid var(--line-strong);
+    background: rgba(255,255,255,0.06);
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    font-variant-numeric: tabular-nums;
+  }
+  .prog-seg:hover {
+    background: rgba(56,189,248,0.22);
+    border-color: var(--sky);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .prog-seg.passed {
+    background: rgba(45,212,191,0.24);
+    border-color: rgba(45,212,191,0.45);
+    color: #ccfbf1;
+  }
+  .prog-seg.current {
+    background: linear-gradient(135deg, var(--sky), var(--aqua));
+    border-color: transparent;
+    color: #052029;
+    font-weight: 800;
+    box-shadow: 0 0 10px rgba(45,212,191,0.45);
+    transform: translateY(-1px);
+  }
+  @media (max-width: 720px) {
+    .progress-track-segs { gap: 2px; }
+    .prog-seg { height: 22px; font-size: 0.6rem; border-radius: 4px; }
+    .slide-counter { min-width: 48px; font-size: 0.72rem; }
+  }
+
+  @media print {
+    .topbar, .bottom-nav, .drawer-backdrop, .modal-backdrop { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    body { background: #fff; color: #000; }
+    .card, .hero, .act-item, .day-card { background: #f8fafc !important; color: #000 !important; border-color: #cbd5e1 !important; box-shadow: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-pill">Deck v16</span>
+    <span>San Juan Family Trip</span>
+    <span style="color:var(--dim);font-weight:500;">Jan 30 – Feb 4, 2027</span>
+  </div>
+  <div class="hud-pills">
+    <span class="hud-pill">Rooms: <strong>$0 / 600k pts</strong></span>
+    <span class="hud-pill">Flights: <strong>$1,577.50</strong></span>
+    <span class="hud-pill value-pill clickable" id="hudTotalValuePill" onclick="goSlide(3)" title="Estimated Total Trip Cost/Value including room rates on points ($3,940.36 Sale / $5,369 cash backup) + Gold breakfast + credits">Total Trip Cost: <strong>~$10,320</strong></span>
+    <span class="hud-pill" id="hudBudgetPill">Cash Budget: <strong>$6,000</strong></span>
+    <span class="hud-pill" id="hudCapPill">Group Limit: <strong>$0 / $2,000</strong></span>
+    <span class="hud-pill" id="hudTransitPill">Travel Costs: <strong>$0</strong></span>
+    <span class="hud-pill todo clickable" id="hudTodoPill" onclick="goSlide(14)" title="Jump to Price Verification & To-Do Tracker">To-Do: <strong>—</strong></span>
+  </div>
+  <div class="top-actions">
+    <button class="btn sm" onclick="openPlanModal()" title="Export, Import, or Save Family Plan JSON">Plan JSON</button>
+    <button class="btn sm" onclick="toggleDrawer()">Slides ▾</button>
+  </div>
+</header>
+
+<main class="deck-wrap">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <section class="slide active" data-title="Cover & Confirmed Snapshot">
+    <div class="hero">
+      <div class="tags mb-8">
+        <span class="tag confirmed">Flights Locked • SEEHBW</span>
+        <span class="tag confirmed">Caribe Hilton • 2 Rooms on Points</span>
+        <span class="tag perk">NO Passports Required</span>
+        <span class="tag locked">App: Build It!</span>
+      </div>
+      <h1>Prate Family Vacation:<br/>San Juan, Puerto Rico</h1>
+      <p class="subtitle">
+        <strong>Sat, Jan 30 – Thu, Feb 4, 2027 (5 Nights)</strong> · Caribe Hilton (17-acre resort right on the beach, next to Escambrón Cove).
+        This interactive <strong>v16 deck</strong> shows the full trip in plain English — starting from our <strong>$6,000 cash budget</strong> and automatically showing how much spending money each person has total and per day after flights and travel costs.
+      </p>
+      <div class="grid g4 mt-16">
+        <div class="card soft">
+          <div class="kpi-label">Hotel Cash Paid</div>
+          <div class="kpi-val ok-txt">$0.00</div>
+          <div class="kpi-sub">600,000 Hilton pts • $3,940.36 saved vs. Sale</div>
+        </div>
+        <div class="card soft">
+          <div class="kpi-label">Flights (AA SEEHBW)</div>
+          <div class="kpi-val">$1,577.50</div>
+          <div class="kpi-sub">ORD ↔ SJU • +$120 Chicago airport drive/park</div>
+        </div>
+        <div class="card soft">
+          <div class="kpi-label">Our Cash Budget</div>
+          <div class="kpi-val sky-txt" id="s1MasterBudget">$6,000</div>
+          <div class="kpi-sub">Mom &amp; Dad target</div>
+        </div>
+        <div class="card soft">
+          <div class="kpi-label">Family Spending Money</div>
+          <div class="kpi-val aqua-txt" id="s1DerivedPool">$4,128</div>
+          <div class="kpi-sub" id="s1DerivedPoolSub">After flights &amp; travel costs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <!-- Left: What's New + Full Version History Dropdown -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 style="margin:0;">What's New in v16</h3>
+          <span class="tag locked">Plain English Pass</span>
+        </div>
+        <ul class="clean">
+          <li><strong>Total Trip Cost Pill (Top Bar):</strong> Added a dedicated purple pill distinctly beside <code>Cash Budget: $6,000</code> showing the full normal trip cost (incl. Caribe Hilton room value + Gold breakfast + credits) so everyone sees what our points are actually covering.</li>
+          <li><strong>Version History Dropdown:</strong> Replaced stacked update lists with a clean changelog dropdown tracing the deck from <code>v1</code> → <code>v12</code> so Colton &amp; the crew can see how planning iterates step by step.</li>
+          <li><strong>In-a-Pinch Trip Cheat Sheet:</strong> Upgraded the right panel into a quick-lookup card with confirmation codes, hotel address, phone numbers, check-in/cancel deadlines &amp; Hilton Gold numbers.</li>
+        </ul>
+
+        <div class="changelog-box">
+          <div class="changelog-head">
+            <label for="changelogSelect" style="font-size:0.78rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--aqua);">Version History</label>
+            <select id="changelogSelect" onchange="renderChangelog(this.value)" style="font-size:0.8rem;">
+              <option value="v15">v15 — High-Contrast Chart Colors</option>
+              <option value="v14">v14 — Numbered Quick-Jump Bar</option>
+              <option value="v13">v13 — Trip Cheat Sheet &amp; History</option>
+              <option value="v12">v12 — Budget Breakdown &amp; Amex Value</option>
+              <option value="v11">v11 — $6K Top-Down OOP Target</option>
+              <option value="v10">v10 — Interactive Activity Decisions</option>
+              <option value="v9">v9 — Verified Drinks, Resy &amp; To-Do Tracker</option>
+              <option value="v8">v8 — Standalone Deep-Dives &amp; Plan JSON</option>
+              <option value="v7">v7 — Activity Matrix &amp; Dinner Price Table</option>
+              <option value="v6">v6 — Split-Group &amp; Kid Savings Concept</option>
+              <option value="v5">v5 — Caribe Hilton Points Strategy</option>
+              <option value="v4">v4 — East-Side Clustering (El Yunque/Bio Bay)</option>
+              <option value="v3">v3 — Flight Lock &amp; Resort Shortlist</option>
+              <option value="v2">v2 — Daily Budget Pool ($150/pp/day)</option>
+              <option value="v1">v1 — Initial San Juan Family Concept</option>
+            </select>
+          </div>
+          <div id="changelogContent" style="font-size:0.82rem;color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <!-- Right: Signage Legend + In-a-Pinch Trip Cheat Sheet -->
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 style="margin:0;">Quick Trip Cheat Sheet (In a Pinch)</h3>
+          <span class="tag confirmed">Offline Ready</span>
+        </div>
+        <div class="tags mb-8">
+          <span class="tag confirmed">Confirmed</span>
+          <span class="tag todo">To-Do</span>
+          <span class="tag decision">Decision</span>
+          <span class="tag perk">Perk/Credit</span>
+          <span class="tag split">Split</span>
+          <span class="tag warn">Watchout</span>
+        </div>
+
+        <div class="cheatsheet-grid">
+          <div class="cs-item">
+            <div class="cs-lbl">Flights (AA • ORD ↔ SJU)</div>
+            <div class="cs-val">Conf: <code>SEEHBW</code> · $1,577.50</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Caribe Hilton Address</div>
+            <div class="cs-val">1 San Geronimo St, San Juan 00901</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Caribe Hilton Front Desk</div>
+            <div class="cs-val"><a href="tel:+17877210303">+1 (787) 721-0303</a></div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Hilton Honors Support</div>
+            <div class="cs-val"><a href="tel:+18004466677">1-800-446-6677</a> (4HONORS)</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Check-In / Out • Free Cancel</div>
+            <div class="cs-val">4 PM / 12 PM · Cancel Jan 27 (11:59 PM)</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Old Cash Stay (Canceled)</div>
+            <div class="cs-val">Cancel <code>#1587486876</code> (old #3144938383)</div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Dining Phones (Key Spots)</div>
+            <div class="cs-val">Vianda: <code>(939) 475-1578</code> · Casita: <code>(787) 631-8265</code></div>
+          </div>
+          <div class="cs-item">
+            <div class="cs-lbl">Spa / Guarantee Card</div>
+            <div class="cs-val">Zen Spa: <code>(787) 721-8433</code> · Amex <code>0199</code></div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Traveler</th><th>Room Conf.</th><th>Hilton Gold #</th><th>Savings</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Daniel</strong></td><td>1K <code>#3144155702</code></td><td><span class="ok-txt"><code>#3008530986</code></span></td><td>Pool</td></tr>
+              <tr><td><strong>Jessica</strong></td><td>1K <code>#3144155702</code></td><td><span class="amber-txt">Pending Plat</span></td><td>Pool</td></tr>
+              <tr><td><strong>Brooklyn (22)</strong></td><td>2D <code>#3138387551</code></td><td><span class="ok-txt"><code>#2074546348</code></span></td><td>+$100</td></tr>
+              <tr><td><strong>Colton (19)</strong></td><td>2D <code>#3138387551</code></td><td><span class="amber-txt">Pending Plat</span></td><td>+$100</td></tr>
+              <tr><td><strong>Athena (16)</strong></td><td>2D <code>#3138387551</code></td><td><span class="amber-txt">Pending Plat</span></td><td>+$100</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small-note">Arrow keys (<code>←</code>/<code>→</code>) navigate slides. Click the purple <strong>Total Trip Cost</strong> pill or orange <strong>To-Do</strong> pill above anytime.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 2: LODGING & LOYALTY ==================== -->
+  <section class="slide" data-title="Confirmed Rooms & Hilton Gold">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Rooms &amp; Check-In</div>
+        <h2>Caribe Hilton Bookings &amp; Loyalty Perks</h2>
+        <div class="subtitle">Both rooms are locked on Standard Room Rewards with 5th Night Free applied ($0 cash, $0 taxes, $0 resort fees). Free cancellation runs through <strong>Wed, Jan 27, 2027 (11:59 PM local)</strong>.</div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed">600,000 Pts Locked</span>
+        <span class="tag perk">Check-In 4 PM • Out 12 PM</span>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card green-border">
+        <div class="tags mb-8"><span class="tag confirmed">Room 1 • Confirmed</span></div>
+        <h3>1 King Bed — Daniel &amp; Jessica</h3>
+        <ul class="clean">
+          <li><strong>Confirmation:</strong> <code>#3144155702</code></li>
+          <li><strong>Dates:</strong> Sat, Jan 30 – Thu, Feb 4, 2027 (5 nights)</li>
+          <li><strong>Occupancy:</strong> 2 adults · Standard Room Reward</li>
+          <li><strong>Cost:</strong> <strong>300,000 Points</strong> (5th Night Free on Feb 3) · <strong>$0.00 cash</strong></li>
+          <li><strong>Account:</strong> Daniel (<code>#3008530986</code>) · 600 pts left after both bookings</li>
+          <li><strong>MyWay Benefit:</strong> Set to <strong>Continental Breakfast / F&amp;B Credit</strong> (covers 2 registered guests on this reservation).</li>
+        </ul>
+      </div>
+
+      <div class="card green-border">
+        <div class="tags mb-8"><span class="tag confirmed">Room 2 • Confirmed</span><span class="tag perk">Brooklyn Added</span></div>
+        <h3>2 Double Beds — Brooklyn, Colton &amp; Athena</h3>
+        <ul class="clean">
+          <li><strong>Confirmation:</strong> <code>#3138387551</code></li>
+          <li><strong>Dates:</strong> Sat, Jan 30 – Thu, Feb 4, 2027 (5 nights)</li>
+          <li><strong>Occupancy:</strong> 2 adults, 1 child (Athena, 16) · Standard Room Reward</li>
+          <li><strong>Cost:</strong> <strong>300,000 Points</strong> (5th Night Free on Feb 3) · <strong>$0.00 cash</strong></li>
+          <li><strong>Additional Guest:</strong> <strong>Brooklyn Prate</strong> added (can check in with photo ID + Gold #2074546348).</li>
+          <li><strong>Old Cash Hold Canceled:</strong> <code>#3144938383</code> ($5,369.00) → Cancel ID <code>#1587486876</code>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-16">
+      <div class="card amber-border">
+        <h3>Breakfast Perk Reality Check</h3>
+        <p class="subtitle" style="margin-top:0;font-size:0.86rem;">
+          Officially, Hilton Honors Gold breakfast covers <strong>one Gold member whose account is on the booking + one additional guest in that room</strong> (so guaranteed for 2 guests on Room 1).
+          Because both rooms are booked on Daniel's login (new account transfer hold blocked moving 300k pts to Brooklyn), extra breakfasts on Room 2 are <strong>not guaranteed</strong> — worst case is ~<code>$28/pp/day</code> for continental breakfast (~$280–$300 for 2 extra guests over 5 days, vs. <strong>$3,940.36</strong> saved on the rooms!).
+        </p>
+        <div class="callout green">
+          <strong>Check-In Play:</strong> Have Brooklyn present her photo ID &amp; <strong>Gold #2074546348</strong> beside Daniel at check-in and politely ask if they can extend courtesy breakfast vouchers to Room 2. Tracked as a memo check on <a href="#" onclick="goSlide(14);return false;">Slide 16 (To-Do Tracker)</a>!
+        </div>
+      </div>
+
+      <div class="card sky-border">
+        <h3>Property &amp; Parking Reference (Verified 2026)</h3>
+        <ul class="clean">
+          <li><strong>Check-In / Check-Out:</strong> 4:00 PM / 12:00 PM (late check-out fees: 1 PM $50, 2 PM $75, 3 PM $100 + tax).</li>
+          <li><strong>Self-Parking:</strong> <strong>$25.00/night</strong> covered, secured, in/out privileges (<strong>$125 for 5 nights</strong>).</li>
+          <li><strong>Valet Parking:</strong> <strong>$32.00/night</strong> (<strong>$160 for 5 nights</strong>).</li>
+          <li><strong>Beach &amp; Walkability:</strong> Protected swimmable cove on-site + right beside Escambrón Marine Park (~5–10 min walk).</li>
+          <li><strong>Flights &amp; Hold Note:</strong> AA confirmation <code>SEEHBW</code> ($1,577.50). Amex card ending <code>0199</code> guarantees rooms; verify incidental card at desk.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-16 soft">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h3 style="margin:0;">Family Discord Message — Link Hilton Gold to Existing Platinum Cards</h3>
+        <button class="btn sm primary" onclick="copyText(document.getElementById('discordGoldMsg').innerText, 'Discord message copied!')">Copy Message</button>
+      </div>
+      <div id="discordGoldMsg" class="discord-box mt-12">Hilton Honors Gold Setup (For Future Trips — Takes ~5 Min)
+Hey everyone — now that our Caribe Hilton rooms are locked in, let's get each of you linked to Hilton Honors Gold through our Amex Platinum cards so you're set for future trips:
+1. Already have a Hilton Honors account? Grab your member number and sign in to check your profile.
+2. Don't have one yet? Create a free Hilton Honors account first (exact full legal name + matching email).
+3. Enroll via Amex: Log into your Amex Platinum portal under Benefits → Hilton Honors Gold Status (or call the number on the back of your card if the button doesn't show up).
+4. Once your email confirms Gold, drop a quick screenshot here so we know you're set!
+(Heads up for San Juan: breakfast perks officially follow the loyalty account on the room reservation rather than how many Gold cards show up, so any extra comp on Room 2 is a bonus!)</div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 3: MASTER BUDGETEER (PART 1 — $6K OVERVIEW & WALLETS) ==================== -->
+  <section class="slide" data-title="Budget Overview: $6K Plan">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Budget Overview • Part 1 of 2</div>
+        <h2>$6,000 Cash Budget: Where the Money Goes</h2>
+        <div class="subtitle">
+          Your single command view for <strong>Daniel &amp; Jessica</strong>. Set your overall cash target below and see in real time how <strong>Flights, Travel Costs, Activities, Food &amp; Drinks</strong> slice up the $6,000 — and whether it's time to squeeze spending.
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed" id="mbHealthBadge">On Budget</span>
+        <span class="tag perk">Amex Resy -$100</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Check Prices (S15) →</span>
+      </div>
+    </div>
+
+    <div class="card soft mb-8" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--sky);">Cash Budget:</span>
+        <div style="display:inline-flex;align-items:center;gap:4px;">
+          <strong style="font-size:1.15rem;">$</strong>
+          <input type="number" id="mMasterBudgetInput" min="2500" max="15000" step="100" value="6000"
+            style="width:108px;font-size:1.05rem;font-weight:800;"
+            oninput="state.masterBudget=+this.value||0; persistAndRender();" />
+        </div>
+        <label style="font-size:0.79rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--muted);">
+          <input type="checkbox" id="chkAirlineCredit" onchange="state.applyAirlineCredit=this.checked; persistAndRender();" />
+          Apply $200 Airline Credit
+        </label>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn sm primary" onclick="saveAsStarter()">Update Family Plan</button>
+        <button class="btn sm amber" onclick="resetToDefault()">Reset Default</button>
+        <button class="btn sm" onclick="copySummary()">Copy Summary</button>
+        <button class="btn sm" onclick="openPlanModal()">Export / Import JSON</button>
+        <button class="btn sm orange" onclick="goSlide(3)">Activities &amp; Amex →</button>
+      </div>
+    </div>
+
+    <div class="callout" id="mbStatusBanner" style="margin-bottom:14px;"></div>
+
+    <div class="grid g4 mb-8">
+      <div class="card">
+        <div class="kpi-label">Flights + Travel Costs</div>
+        <div class="kpi-val amber-txt" id="mPrTransitTotal">$0</div>
+        <div class="kpi-sub" id="mPrTransitSub">Flights, Chicago drive &amp; island rides</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Family Spending Money</div>
+        <div class="kpi-val aqua-txt" id="mDerivedPool">$0</div>
+        <div class="kpi-sub" id="mDerivedPoolSub">Per person / per day</div>
+      </div>
+      <div class="card" id="mCapCard">
+        <div class="kpi-label">Group Plans vs. $2K Limit</div>
+        <div class="kpi-val" id="mGroupTotal">$0</div>
+        <div class="kpi-sub" id="mCapDelta">$0 vs. limit</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Spending Money Left</div>
+        <div class="kpi-val ok-txt" id="mPoolLeft">$0</div>
+        <div class="kpi-sub" id="mPoolPerPerson">$0 left per person</div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-12">
+      <!-- Real-time SVG Donut -->
+      <div class="card">
+        <h3>Where Every Dollar of Your <span id="mbDonutTargetLbl">$6,000</span> Goes</h3>
+        <div class="donut-wrap mt-12">
+          <svg id="mbDonutSvg" viewBox="0 0 180 180" style="width:170px;height:170px;flex-shrink:0;"></svg>
+          <div style="flex:1;min-width:200px;" id="mbDonutLegend"></div>
+        </div>
+        <div class="small-note">Live split updates as you toggle options on Dinner (S6), Snorkel (S7), Bio Bay (S8), OSJ (S9), El Yunque (S10), Split Tracks (S11), or Travel Costs (S12).</div>
+      </div>
+
+      <!-- Stacked Bar + Food/Drinks Clarity -->
+      <div class="card soft">
+        <h3>Budget Breakdown Bar</h3>
+        <div class="stacked-bar" id="mbMainStackedBar"></div>
+        <div class="legend-grid" id="mbCatCards"></div>
+        <div class="small-note">
+          <strong>Category mapping:</strong> <em>Food</em> = Street food/Luquillo + Beach/picnic groceries + Dinner food/NA/tax/tip (net of Resy); <em>Drinks</em> = Dinner adult alcohol + tax/tip share; <em>Activities</em> = Snorkel, Bio Bay, Forts, El Yunque, Spa, Bacardí/Fishing, Big Night.
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt-16">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+        <div>
+          <h3 style="margin:0;">Everyone's Trip Money (After Shared Plans)</h3>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            Each person's share comes evenly from the family spending money above. Each kid's <strong>$100 savings (Choice A)</strong> stays visibly in their corner to cushion overages or convert into <strong>"Back to Normal Life Cash-Money"</strong> (50¢ per unspent dollar!).
+          </div>
+        </div>
+        <button class="btn sm" onclick="goSlide(3)">Dive Into Activities &amp; Amex Value →</button>
+      </div>
+      <div class="grid g5" id="walletGrid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: MASTER BUDGETEER (PART 2 — ACTIVITIES DEEP DIVE & AMEX VALUE) ==================== -->
+  <section class="slide" data-title="Budget Details: Activities & Perks">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Budget Overview • Part 2 of 2</div>
+        <h2>Inside Activities: Biggest Chunks &amp; Amex Value Saved</h2>
+        <div class="subtitle">
+          A zoomed-in slice of your <strong>Activities</strong> budget — ranked biggest-to-smallest so you immediately see what drives spend — alongside the full <strong>Retail Value vs. Cash Paid</strong> picture showing how Amex points &amp; credits funded this trip.
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed" id="mb2ActCount">0 Active</span>
+        <span class="tag perk" id="mb2AmexSavedBadge">$0 Amex Value</span>
+        <button class="btn sm" onclick="goSlide(2)">← $6K Overview</button>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <!-- Activities Sub-Breakdown -->
+      <div class="card highlight">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+          <h3 style="margin:0;">Biggest Activity Costs (Largest → Smallest)</h3>
+          <span style="font-size:0.84rem;font-weight:800;color:var(--aqua);" id="mb2ActTotal">$0</span>
+        </div>
+        <div class="stacked-bar" id="mb2ActStackedBar"></div>
+        <div class="mt-12" id="mb2ActRankedList"></div>
+        <div class="small-note">Click any activity on <a href="#" onclick="goSlide(4);return false;">Slide 5 (Activity Matrix)</a> or its Deep-Dive slide to toggle it off and watch these bars rebalance live!</div>
+      </div>
+
+      <!-- Total Trip Value vs Actual Cash Paid (Amex Impact!) -->
+      <div class="card sky-border">
+        <h3>Full Trip Value vs. What We Actually Pay</h3>
+        <div class="grid g3 mb-8 mt-12">
+          <div class="card soft">
+            <div class="kpi-label">Full Normal Price</div>
+            <div class="kpi-val" style="font-size:1.3rem;" id="mb2RetailVal">$0</div>
+            <div class="kpi-sub">Rooms + flights + spending money + travel</div>
+          </div>
+          <div class="card soft">
+            <div class="kpi-label">Amex Points &amp; Credits</div>
+            <div class="kpi-val ok-txt" style="font-size:1.3rem;" id="mb2AmexTotal">$0</div>
+            <div class="kpi-sub">Saved off retail price!</div>
+          </div>
+          <div class="card soft">
+            <div class="kpi-label">Our Cash Budget</div>
+            <div class="kpi-val sky-txt" style="font-size:1.3rem;" id="mb2CashPaid">$6,000</div>
+            <div class="kpi-sub" id="mb2PctSaved">0% covered by perks</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Trip Component</th>
+                <th class="num">Retail / Value</th>
+                <th class="num">Amex / Loyalty Help</th>
+                <th class="num">Cash OOP</th>
+              </tr>
+            </thead>
+            <tbody id="mb2ValueTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout green mt-12" id="mb2AmexVerdict"></div>
+      </div>
+    </div>
+
+    <div class="card mt-16 soft">
+      <h3>Easy Ways to Save Money (Fastest Cuts If Needed)</h3>
+      <div class="grid g4 mt-12" id="mb2SqueezeCards"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 4: ACTIVITY MATRIX ==================== -->
+  <section class="slide" data-title="Interactive Activity Matrix">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Group Wish List</div>
+        <h2>Things to Do &amp; Budget Check</h2>
+        <div class="subtitle">
+          Toggle activities on/off to test scenarios against the <strong>$2,000 limit</strong>. Any price overridden inside <a href="#" onclick="goSlide(14);return false;"><strong>Slide 16 (To-Do Tracker)</strong></a> updates here automatically!
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag decision">Live Cap Sync</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Verify Est. Quotes →</span>
+      </div>
+    </div>
+
+    <div class="callout amber" id="capAlertBanner"></div>
+
+    <div class="callout" style="margin-bottom:14px;">
+      <strong>Quick note on starter numbers:</strong> Because <code>san_juan_family_vacation_deck_v7.html</code> wasn't attached, non-dinner items preserve your confirmed numbers (<strong>Escambrón DIY $90</strong>, <strong>Guided Turtle Snorkel $245</strong>, <strong>Bio Bay Self-Drive $425 / Pickup $725</strong>) alongside San Juan baseline estimates totaling <strong>$2,030</strong> pre-dinner. Items still awaiting real booking quotes carry a <code>TO-DO</code> indicator linking to Slide 16!
+    </div>
+
+    <div class="grid g2" id="activityListContainer"></div>
+
+    <div class="card mt-16 soft">
+      <h3>Bio Bay Ride Choice (Synced with Slides 8 &amp; 12)</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="font-size:0.86rem;color:var(--muted);">Switch between <strong>Self-Drive ($425 est.)</strong> + rideshare/rental risk vs. <strong>Tour w/ Pickup ($725 est.)</strong> — +$300 guarantees your ride home from Fajardo at night!</div>
+        <div class="toggle-group">
+          <button class="toggle-btn" id="bioBtnSelf" onclick="setBioMode('self')">Self-Drive</button>
+          <button class="toggle-btn" id="bioBtnPickup" onclick="setBioMode('pickup')">w/ Hotel Pickup</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 5: DINNER DEEP DIVE ==================== -->
+  <section class="slide" data-title="Deep Dive: Family Nice Dinner">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Activity Deep Dive • Live Calculator</div>
+        <h2>Nice Family Dinner: Vianda vs. Casita Miramar</h2>
+        <div class="subtitle">
+          <strong>Vianda</strong> ("Best of the Best" — Santurce) is set as your <strong>default</strong>, with <strong>Casita Miramar</strong> ("Tier Below the Best") as a one-click toggle. Drink &amp; Resy credit prices updated with <strong>verified Dec 2026 official menus &amp; Resy listings!</strong>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed">Both on Resy Credit List</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">To-Do: Confirm Q1 Enrollment</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="card highlight mb-8" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;letter-spacing:0.06em;">Select Restaurant Tier</div>
+        <div style="font-size:0.84rem;color:var(--muted);">Compare a modest splurge at Vianda vs. going all-out at Casita Miramar.</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="dinBtnVianda" onclick="setRestaurant('vianda')">Vianda (Default • Top Tier)</button>
+        <button class="toggle-btn" id="dinBtnCasita" onclick="setRestaurant('casita')">Casita Miramar (Tier Below)</button>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-12">
+      <div class="card">
+        <h3>Customize Your Table Order (5 People)</h3>
+        <div class="control-row">
+          <label>Shared Appetizers (1–3)<span class="control-meta" id="dinAppPriceNote">Verified 2026 menu averages</span></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" min="1" max="3" step="1" id="dinApps" oninput="state.dinner.apps=+this.value; persistAndRender();" />
+            <strong id="dinAppsVal" style="min-width:20px;text-align:right;">2</strong>
+          </div>
+        </div>
+        <div class="control-row">
+          <label>Alcoholic Drinks / Adult (0–5)<span class="control-meta">Multiplies × <strong>4 adults</strong> (excludes Athena, 16) · <a href="#" onclick="goSlide(14);return false;">Override $/drink →</a></span></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" min="0" max="5" step="1" id="dinDrinks" oninput="state.dinner.drinksPerAdult=+this.value; persistAndRender();" />
+            <strong id="dinDrinksVal" style="min-width:20px;text-align:right;">2</strong>
+          </div>
+        </div>
+        <div class="control-row">
+          <label>Mocktails / NA Drinks (total 0–3)<span class="control-meta" id="dinMockNote">Vianda verified $8 · Casita verified $12</span></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" min="0" max="3" step="1" id="dinMocktails" oninput="state.dinner.mocktails=+this.value; persistAndRender();" />
+            <strong id="dinMocktailsVal" style="min-width:20px;text-align:right;">0</strong>
+          </div>
+        </div>
+        <div class="control-row">
+          <label>Entree Tier (× 5 people)<span class="control-meta" id="dinEntreeNote">Actual 2026 menu ranges</span></label>
+          <select id="dinEntreeTier" onchange="state.dinner.entreeTier=this.value; persistAndRender();">
+            <option value="value">Value Picks (lighter / chicken / mofongo)</option>
+            <option value="standard" selected>Standard Mix (most popular mains)</option>
+            <option value="splurge">Splurge (steaks / catch of day)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <label>Shared Desserts (0–3)<span class="control-meta">Vianda verified $12–$13 · Casita ~$10 est. (<a href="#" onclick="goSlide(14);return false;">edit</a>)</span></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" min="0" max="3" step="1" id="dinDesserts" oninput="state.dinner.desserts=+this.value; persistAndRender();" />
+            <strong id="dinDessertsVal" style="min-width:20px;text-align:right;">0</strong>
+          </div>
+        </div>
+        <div class="control-row">
+          <label>Tip Percentage<span class="control-meta">Applied to pre-tax food &amp; drink subtotal</span></label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="range" min="15" max="25" step="1" id="dinTip" oninput="state.dinner.tipPct=+this.value; persistAndRender();" />
+            <strong id="dinTipVal" style="min-width:36px;text-align:right;">20%</strong>
+          </div>
+        </div>
+        <div class="control-row">
+          <label>Apply -$100 Amex Resy Credit<span class="control-meta">Both venues show eligible on Resy (Dec 2026) — verify Q1 2027 enrollment!</span></label>
+          <input type="checkbox" id="dinResyChk" style="width:18px;height:18px;accent-color:var(--aqua);" onchange="state.dinner.applyResy=this.checked; persistAndRender();" />
+        </div>
+      </div>
+
+      <div class="card sky-border">
+        <h3 id="dinReceiptHeading">Estimated Bill Breakdown</h3>
+        <div class="table-wrap">
+          <table>
+            <tbody id="dinBreakdownBody"></tbody>
+          </table>
+        </div>
+        <div class="callout amber mt-12" id="dinCompareCallout"></div>
+        <div class="callout orange mt-12">
+          <div class="tags mb-8"><span class="tag todo">To-Do • Verify Before Paying</span></div>
+          <strong>Resy Credit Reality Check (Updated Post-Aug 2026 Amex Rules):</strong>
+          Both <a href="https://resy.com/cities/san-juan-puerto-rico/venues/vianda" target="_blank" rel="noopener">Vianda</a> and <a href="https://resy.com/cities/san-juan-puerto-rico/venues/casita-miramar" target="_blank" rel="noopener">Casita Miramar</a> currently display <em>"This venue currently qualifies for the Resy Credit"</em> on Resy. However, restaurants can leave the program without notice, PR merchants occasionally have Amex backend quirks, and Amex Platinum gives <strong>$100 per quarter</strong> (trip is in <strong>Q1 2027</strong>!). <strong>Always:</strong> (1) verify enrollment in Daniel's Amex portal, (2) recheck the badge when booking, (3) pay with the enrolled Amex card, and (4) carry a backup Visa in PR!
+        </div>
+        <div class="callout coral mt-12">
+          <strong>Critical Open-Night Check (Jan 30 – Feb 4, 2027):</strong>
+          <ul class="clean" style="margin-top:4px;">
+            <li><strong>Vianda (Santurce):</strong> Open Wed/Thu/Sun 5–9 PM (last seating), Fri/Sat until 9:30 PM · <strong>CLOSED Mon (Feb 1) &amp; Tue (Feb 2)!</strong> → Best nights: <strong>Sun Jan 31</strong> or <strong>Wed Feb 3</strong> (or Sat Jan 30 arrival).</li>
+            <li><strong>Casita Miramar:</strong> Open Mon &amp; Thu–Sun 4–10/11 PM · <strong>CLOSED Tue (Feb 2) &amp; Wed (Feb 3)!</strong> → Best nights: <strong>Sun Jan 31</strong> or <strong>Mon Feb 1</strong>. (Call <code>(787) 631-8265</code> if online slots look tight!)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-16">
+      <div class="card soft">
+        <h4>Vianda — Verified Dec 2026 Food &amp; Drinks (1413 Av. Ponce de León, Santurce)</h4>
+        <ul class="clean">
+          <li><strong>Apps ($11–$27):</strong> Carrot croustade ($11), Avocado chayote al pastor ($19), Morcilla crêpes ($22), Calamari salad ($25), Tuna crudo ($27).</li>
+          <li><strong>Entrees ($19–$66):</strong> Mofongo ($19), Fried chicken ($21), Ricotta gnudi ($37), Pork schnitzel ($46), Catch of the day ($47), Prime hanger steak ($66).</li>
+          <li><strong>Drinks (VERIFIED! <code>viandapr.com/drinks</code>):</strong> Cocktails <strong>$16–$19</strong> (avg <strong>$17.88 → $18 default</strong>; e.g. Cúcame Más $16, Don Púrpura / En Las Nubes $17, Pika Piña / A Tomates $18, Platanutre / Corazón / Verano $19), Beer <strong>$9</strong>, NA Mojito &amp; Sodas <strong>$8</strong>.</li>
+          <li><strong>Desserts ($12–$13):</strong> Passionfruit panna cotta ($12), Papaya tart ($12), Hot chocolate cake ($13). <strong>Lot parking next door: $10/car</strong> (Resy).</li>
+          <li><strong>Links:</strong> <a href="https://www.viandapr.com/menu" target="_blank" rel="noopener">Menu</a> · <a href="https://www.viandapr.com/drinks" target="_blank" rel="noopener">Drinks Menu</a> · <a href="https://resy.com/cities/san-juan-puerto-rico/venues/vianda" target="_blank" rel="noopener">Resy Page</a> · <code>(939) 475-1578</code></li>
+        </ul>
+      </div>
+      <div class="card soft">
+        <h4>Casita Miramar — Verified Menu Highlights (605 Av. Miramar)</h4>
+        <ul class="clean">
+          <li><strong>Apps ($12–$27):</strong> Alcapurrias de corned beef ($14), Croquetas de bacalao ($14), Queso frito ($15), Smoked ribs ($18).</li>
+          <li><strong>Entrees ($24–$44):</strong> Pollo borracho ($24), Canoa ($28), Chuleton pork chop ($32), Empanada del Jefe ($32), Bistec ($36), Cabrito ($38), Churrasco ($44).</li>
+          <li><strong>Drinks (Exact!):</strong> Cocktails <strong>$14–$17</strong>, Sangria $13, Mocktails $12, Medalla beer $6. <em>(Desserts ~$10 est. — plug exact price on Slide 16 if ordering!)</em></li>
+          <li><strong>Links:</strong> <a href="https://www.casita-miramar.com/ourmenu" target="_blank" rel="noopener">Menu</a> · <a href="https://resy.com/cities/san-juan-puerto-rico/venues/casita-miramar" target="_blank" rel="noopener">Resy Page</a> · <code>(787) 631-8265</code></li>
+        </ul>
+      </div>
+    </div>
+    <div class="small-note">Tax note: Puerto Rico's general IVU is 11.5% (10.5% state + 1% municipal); certified restaurants charge 7% on prepared food (6% state + 1% municipal) and 11.5% on alcohol. The calculator applies 7% to food/NA drinks and 11.5% to alcoholic drinks.</div>
+  </section>
+
+  <!-- ==================== SLIDE 6: SNORKELING DEEP DIVE ==================== -->
+  <section class="slide" data-title="Deep Dive: Escambrón Snorkeling">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Activity Deep Dive • Non-Swimmer Friendly</div>
+        <h2>Escambrón Beach Snorkeling: DIY vs. Guided Turtle Tour</h2>
+        <div class="subtitle">
+          Two distinct ways to do Escambrón right beside Caribe Hilton. <strong>Neither option includes a rental pickup truck</strong> (it's a short walk or quick ride from the resort!). Most importantly: <strong>Colton &amp; Athena don't need to be strong swimmers!</strong>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed">Right Next to Hotel</span>
+        <span class="tag perk">Life Vests Included</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">To-Do: Confirm Quotes</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+    <div class="card highlight mb-8 choice-pill-row">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;letter-spacing:0.06em;">Family Decision — Escambrón Snorkeling</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Pick how the crew wants to snorkel (syncs live with Slide 3, Slide 4 &amp; Plan JSON).</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="snkBtnBoth" onclick="setSnorkelMode('both')">Both (Guided + DIY)</button>
+        <button class="toggle-btn" id="snkBtnGuided" onclick="setSnorkelMode('guided')">Guided Only ($245)</button>
+        <button class="toggle-btn" id="snkBtnDiy" onclick="setSnorkelMode('diy')">DIY Only ($90)</button>
+        <button class="toggle-btn" id="snkBtnNone" onclick="setSnorkelMode('none')">Skip ($0)</button>
+      </div>
+    </div>
+
+    <div class="card green-border mb-8">
+      <h3>Reassurance for Colton &amp; Athena (Not the Strongest Swimmers)</h3>
+      <div class="grid g3">
+        <div>
+          <h4>1. Swimming Is NOT Required</h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin:0;">Guided Escambrón tours explicitly welcome non-swimmers (ages 8+). You just need to be comfortable floating in calm ocean water with gear.</p>
+        </div>
+        <div>
+          <h4>2. Life Vests + Shallow Briefing</h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin:0;">Every guided tour provides <strong>life jackets/vests</strong> (plus mask, snorkel &amp; fins), starts right off the beach in shallow waist-deep water, and paces strictly to the group.</p>
+        </div>
+        <div>
+          <h4>3. Calm Shore-Based Bay</h4>
+          <p style="font-size:0.84rem;color:var(--muted);margin:0;">No jumping off a boat into deep waves! You walk gently straight from sand into a protected cove — morning slots typically have the calmest water &amp; best visibility.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-12">
+      <div class="card">
+        <div class="tags mb-8"><span class="tag sky">Budget Option • $90 Est.</span><span class="tag todo">Verify Rental Quote</span></div>
+        <h3>Escambrón DIY Snorkel (Self-Paced)</h3>
+        <ul class="clean">
+          <li><strong>What It Is:</strong> Rent masks/fins/vests (or buy cheap masks/bring from home) and explore the protected cove on your own clock.</li>
+          <li><strong>Typical Pricing:</strong> Gear rentals around <code>$18–$45/person</code> (full-day kits at Scuba Dogs list ~$45); beach parking is <strong>$7</strong> (drop-off free 10 min).</li>
+          <li><strong>No Truck Included:</strong> Walk ~5–10 min from Caribe Hilton's peninsula or take a 3-min Uber. A rental truck only helps if you want to hit grocery/bakery stops + picnic elsewhere on the same day.</li>
+          <li><strong>Best For:</strong> Second relaxed beach day <em>after</em> everyone gains confidence with a guide!</li>
+          <li><strong>Watchout:</strong> Without a guide spotting turtles &amp; staying beside non-swimmers, weaker swimmers should stay strictly inside the shallow marked cove.</li>
+        </ul>
+      </div>
+
+      <div class="card highlight">
+        <div class="tags mb-8"><span class="tag confirmed">Best First-Timer Pick • $245 Est.</span><span class="tag todo">Confirm Slot &amp; Price</span></div>
+        <h3>Guided Turtle Snorkel Tour (~1.5 Hours)</h3>
+        <ul class="clean">
+          <li><strong>What It Is:</strong> Certified diver leads a small group (10–20 max) straight from Escambrón shore looking for green sea turtles, rays &amp; tropical reef fish.</li>
+          <li><strong>2026 Market Price:</strong> <code>$39–$59/person</code> (your 5-person baseline of <strong>$245 = $49/pp</strong>). Many include a <strong>free GoPro video</strong> of the group!</li>
+          <li><strong>Included:</strong> Mask, snorkel, fins, <strong>life vest</strong>, safety/breathing lesson in shallow water, certified guide, video.</li>
+          <li><strong>Glasses Note:</strong> Prescription glasses <strong>cannot</strong> fit under snorkel masks (contacts are OK, or go without — water magnifies ~25%).</li>
+          <li><strong>Timing Tip:</strong> Book a <strong>morning slot</strong> (calmer water, more active marine life) at least ~2 weeks ahead, then plug the exact receipt total on <a href="#" onclick="goSlide(14);return false;">Slide 16</a>!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout amber mt-12">
+      <strong>Should You Keep Both?</strong> Keeping <strong>Guided + DIY</strong> is great <em>if you split them across two separate days</em> (e.g., Guided Turtle Tour on Sunday morning, chill DIY cove/picnic on Tuesday afternoon) — doing both on the same day is tiring. Dropping DIY saves <strong>$90</strong> immediately!
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 7: BIO BAY DEEP DIVE ==================== -->
+  <section class="slide" data-title="Deep Dive: Bio Bay (Fajardo)">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Activity Deep Dive • Night Excursion</div>
+        <h2>Laguna Grande Bio Bay Kayaking (Fajardo)</h2>
+        <div class="subtitle">
+          San Juan has <strong>no true bioluminescent bay</strong> (Condado LED kayaks aren't plankton!). The real Bio Bay is <strong>~45–60 min east in Fajardo (Las Croabas)</strong> — pick an option below to see the real-time budget impact!
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag decision">Decision Needed</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Verify Quote &amp; Weight Rule</span>
+        <span class="tag warn">Late-Night Uber Risk</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="card highlight mb-8 choice-pill-row">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;letter-spacing:0.06em;">Family Decision — Bio Bay Transport</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Click a button or either card below — updates the $2,000 cap, wallets &amp; Slide 12 travel cost notes immediately.</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="s7BioSelf" onclick="setBioChoice('self')">Option A: Self-Drive ($425)</button>
+        <button class="toggle-btn" id="s7BioPickup" onclick="setBioChoice('pickup')">Option B: w/ Pickup ($725)</button>
+        <button class="toggle-btn" id="s7BioSkip" onclick="setBioChoice('none')">Skip Bio Bay ($0)</button>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card amber-border selectable" id="s7CardSelf" onclick="setBioChoice('self')">
+        <div class="tags mb-8"><span class="tag decision">Option A • $425 Est. + Transit</span><span class="choice-indicator" id="s7IndSelf"></span></div>
+        <h3>Self-Drive / Independent Arrival</h3>
+        <ul class="clean">
+          <li><strong>Activity Cost:</strong> <code>$425</code> baseline (~$85/pp w/ fees &amp; tax; direct operators like Kayaking PR list ~$70 + tax/$3 DNR fee).</li>
+          <li><strong>Drive / Tolls:</strong> 45–60 min each way via PR-66 toll road (~$6–$10 gas + tolls if renting a car).</li>
+          <li><strong>If NO Rental Car (Uber Reality!):</strong> Uber <em>out</em> runs ~$50–$100 each way — <strong>BUT drivers are notoriously scarce in Fajardo after 9:30–11:00 PM!</strong> Do NOT count on an on-demand UberXL home.</li>
+          <li><strong>Safe Way to Do Option A:</strong> Pair with a <strong>rental SUV/van</strong> (same day as El Yunque!) <em>or</em> pre-book a fixed-rate return taxi/private minivan (~$200–$220 round-trip transfer).</li>
+        </ul>
+      </div>
+
+      <div class="card green-border selectable" id="s7CardPickup" onclick="setBioChoice('pickup')">
+        <div class="tags mb-8"><span class="tag confirmed">Option B • $725 Est. All-In</span><span class="choice-indicator" id="s7IndPickup"></span></div>
+        <h3>Tour with San Juan Hotel Pickup</h3>
+        <ul class="clean">
+          <li><strong>Activity Cost:</strong> <code>$725</code> baseline ($145/pp total — adds <strong>+$300 / +$60 pp</strong> vs. Self-Drive).</li>
+          <li><strong>What +$300 Buys You:</strong> Door-to-door van/shuttle pickup (~4–6 PM), guaranteed late-night drop-off back at Caribe Hilton (~10–11 PM), zero driving in unfamiliar dark roads, zero rental parking fees.</li>
+          <li><strong>Total Time Commitment:</strong> ~5 hours door-to-door (van rides run 60–90 min each way with pickups + 2-hr tour).</li>
+          <li><strong>When It Wins:</strong> Anytime you are <strong>NOT</strong> renting a car for El Yunque/Fajardo. Costs only ~$80–$100 more than a private round-trip minivan + zero coordination stress!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout amber mt-12" id="s7BioImpactBox"></div>
+
+    <div class="grid g2 mt-16">
+      <div class="card soft">
+        <h3>CRITICAL Schedule Split (Your Trip Crosses Feb 1!)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Season</th><th>Your Dates</th><th>1st Check-In</th><th>2nd Check-In</th><th>Back at Hotel</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Winter (Oct–Jan)</strong></td><td>Jan 30 – Jan 31</td><td>5:45 PM</td><td>8:00 PM</td><td>~9:30 / 11:30 PM</td></tr>
+              <tr><td><strong>Spring (Feb–Apr)</strong></td><td>Feb 1 – Feb 3</td><td>6:15 PM</td><td>8:30 PM</td><td>~10:00 / 12:00 AM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small-note">Open Mon–Sat (closed Sun with some operators — double-check specific operator!). Arrive 20 min early for check-in.</div>
+      </div>
+
+      <div class="card coral-border">
+        <h3>Rules &amp; Safety Checklist Before Booking</h3>
+        <ul class="clean">
+          <li><strong>Minor Partner Rule:</strong> Anyone <strong>7–17 (Athena, 16)</strong> must share a 2-person kayak with an adult. (Confirm odd-number 5th-seat pairing when booking!)</li>
+          <li><strong>Weight Limits:</strong> Several San Juan-pickup operators enforce a <strong>225 lb per-person</strong> onsite scale limit (no refunds!). Confirm operator policy before paying.</li>
+          <li><strong>Gear &amp; Rules:</strong> Water shoes / sandals required; no swimming in the lagoon; brightness varies naturally with moon phase (verify moon chart closer to Jan 2027!).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 8: OLD SAN JUAN ==================== -->
+  <section class="slide" data-title="Deep Dive: Old San Juan Forts">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Activity Deep Dive • Culture &amp; History</div>
+        <h2>Old San Juan: El Morro &amp; Castillo San Cristóbal</h2>
+        <div class="subtitle">One of the easiest, highest-value half-days on the trip — ~10 min Uber from Caribe Hilton, walkable cobblestones, pastel architecture, great lunch stops, and right next to the Cataño ferry pier.</div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed">$10/pp Covers BOTH Forts</span>
+        <span class="tag warn">Cashless Only</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="card highlight mb-8 choice-pill-row">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;letter-spacing:0.06em;">Family Decision — Old San Juan Forts</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Choose DIY vs. Guided Walking Tour vs. Skip — updates Slide 3 &amp; Slide 4 live!</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="s8OsjDiy" onclick="setOsjChoice('diy')">DIY Forts ($50)</button>
+        <button class="toggle-btn" id="s8OsjGuided" onclick="setOsjChoice('guided')">Guided Tour ($270)</button>
+        <button class="toggle-btn" id="s8OsjNone" onclick="setOsjChoice('none')">Skip ($0)</button>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card">
+        <div class="kpi-label">Active OSJ Choice</div>
+        <div class="kpi-val ok-txt" id="s8OsjActiveCost">$50</div>
+        <div class="kpi-sub" id="s8OsjActiveSub">DIY NPS Pass: $10/pp × 5 (valid 24 hrs, BOTH forts)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Hours</div>
+        <div class="kpi-val">9 AM – 5 PM</div>
+        <div class="kpi-sub">Open daily (Jan 30 – Feb 4 has zero holiday closures)</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Payment &amp; Ride</div>
+        <div class="kpi-val sky-txt">Card Only</div>
+        <div class="kpi-sub">No cash accepted! ~10 min UberXL ($15–$22 est.) from hotel</div>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-16">
+      <div class="card selectable" id="s8CardDiy" onclick="setOsjChoice('diy')">
+        <div class="tags mb-8"><span class="tag confirmed">DIY • $50 Total ($10/pp)</span><span class="choice-indicator" id="s8IndDiy"></span></div>
+        <h3>Self-Guided Route (~3–4 Hours)</h3>
+        <ul class="clean">
+          <li><strong>Best Value:</strong> Wander at your own pace, kite-flying on the lawn, photos, and skipping straight to food/shops.</li>
+          <li><strong>Start at El Morro:</strong> Have UberXL drop straight at the grassy lawn of Castillo San Felipe del Morro (avoids walking uphill in the heat!).</li>
+          <li><strong>Walk Downhill to San Cristóbal:</strong> Scenic ~15-min stroll along Calle Norzagaray overlooking the ocean, finishing near Plaza Colón.</li>
+          <li><strong>Natural Cluster:</strong> Pier 2 (ferry to <strong>Casa BACARDÍ</strong>) sits right at the bottom of Old San Juan!</li>
+        </ul>
+      </div>
+      <div class="card selectable" id="s8CardGuided" onclick="setOsjChoice('guided')">
+        <div class="tags mb-8"><span class="tag sky">Guided • ~$270 Total (~$54/pp)</span><span class="choice-indicator" id="s8IndGuided"></span></div>
+        <h3>Guided Walking Tour (~2.5 Hours)</h3>
+        <ul class="clean">
+          <li><strong>What +$220 Buys You:</strong> El Morro entry + certified local guide covering 500 years of fort history, Cathedral &amp; Governor's Mansion stories.</li>
+          <li><strong>Who Loves It:</strong> Great if everyone wants curated stories instead of reading plaques; pricier than DIY for a 5-person crew.</li>
+          <li><strong>Packing Tip:</strong> Comfy walking shoes (cobblestones!), sunglasses, sunscreen, water bottles, tap-to-pay card.</li>
+          <li><strong>Check Week-Of:</strong> El Morro dry moat / Santa Elena Bastion had maintenance noted late 2026 — <a href="https://www.nps.gov/saju/planyourvisit/fees.htm" target="_blank" rel="noopener">NPS Alerts</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 9: EL YUNQUE ==================== -->
+  <section class="slide" data-title="Deep Dive: El Yunque Rainforest">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Activity Deep Dive • East-Side Nature</div>
+        <h2>El Yunque National Forest (Rainforest &amp; Waterfalls)</h2>
+        <div class="subtitle">The only tropical rainforest in the U.S. National Forest System — <strong>~45–60 min east</strong>, right on the way to Fajardo! Pick your style below to see the exact budget impact.</div>
+      </div>
+      <div class="tags">
+        <span class="tag confirmed">PR-191 Corridor Free</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Confirm Real Quote</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="card highlight mb-8 choice-pill-row">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;letter-spacing:0.06em;">Family Decision — El Yunque Style</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Compare pure DIY drive ($40) vs. standard rainforest tour ($260) vs. guided rock waterslides (~$475).</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="s9EyDiy" onclick="setElYunqueChoice('diy')">DIY Drive ($40)</button>
+        <button class="toggle-btn" id="s9EyStd" onclick="setElYunqueChoice('standard')">Guided Std ($260)</button>
+        <button class="toggle-btn" id="s9EySlide" onclick="setElYunqueChoice('waterslides')">Waterslides ($475)</button>
+        <button class="toggle-btn" id="s9EyNone" onclick="setElYunqueChoice('none')">Skip ($0)</button>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card selectable" id="s9CardDiy" onclick="setElYunqueChoice('diy')">
+        <div class="tags mb-8"><span class="tag confirmed">DIY • $40 Total</span><span class="choice-indicator" id="s9IndDiy"></span></div>
+        <h3>Pure DIY Rainforest Drive</h3>
+        <ul class="clean">
+          <li><strong>PR-191 Corridor:</strong> <strong>FREE</strong> (no reservations req., USDA Forest Service).</li>
+          <li><strong>El Portal Center:</strong> <strong>$8/pp × 5 = $40</strong> (8 AM – 4 PM daily).</li>
+          <li><strong>Easy Stops:</strong> La Coca Falls (roadside), Yokahú Tower, Juan Diego Falls.</li>
+          <li><strong>Best With:</strong> A 2-day rental car paired w/ Luquillo + Bio Bay!</li>
+        </ul>
+      </div>
+      <div class="card selectable" id="s9CardStd" onclick="setElYunqueChoice('standard')">
+        <div class="tags mb-8"><span class="tag perk">Starter • $260 Est.</span><span class="choice-indicator" id="s9IndStd"></span></div>
+        <h3>Standard Guided Tour (Est.)</h3>
+        <ul class="clean">
+          <li><strong>What It Covers:</strong> El Portal + light guided rainforest walk/transportation buffer (~$52/pp est.).</li>
+          <li><strong>Best For:</strong> Families who want a structured half-day without intense scrambling or worrying about parking.</li>
+          <li><strong>Tip:</strong> Confirm pickup availability if NOT renting a car!</li>
+        </ul>
+      </div>
+      <div class="card sky-border selectable" id="s9CardSlide" onclick="setElYunqueChoice('waterslides')">
+        <div class="tags mb-8"><span class="tag decision">Adrenaline • ~$475 Est.</span><span class="choice-indicator" id="s9IndSlide"></span></div>
+        <h3>Guided Rock Waterslides Tour</h3>
+        <ul class="clean">
+          <li><strong>What It Covers:</strong> Natural rock waterslides, rope swings, river pools &amp; muddy trails (~$95/pp × 5, 3–6 hrs).</li>
+          <li><strong>Who Loves It:</strong> Huge thrill for Colton, Brooklyn &amp; Athena — zero worry about mud inside a rental car!</li>
+          <li><strong>Bring:</strong> Closed-toe water shoes, dry clothes/towels, bug spray, rain shell.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout amber mt-12">
+      <strong>Smart Day-Pairing Tip:</strong> El Yunque &amp; Fajardo Bio Bay are in the <strong>same direction (~50–60 min east)</strong>. Combining them into <strong>one "East-Side Day"</strong> (with Luquillo food kiosks in between!) saves ~2 hours of driving and avoids double Uber/rental spend.
+      <a href="https://www.fs.usda.gov/r08/elyunque/conditions" target="_blank" rel="noopener" style="margin-left:6px;">USDA Conditions →</a>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 10: SPLIT-GROUP TRACKS ==================== -->
+  <section class="slide" data-title="Split-Group: Spa vs Rum & Fishing">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Split-Group Afternoon • Interactive Choices</div>
+        <h2>Girls' Spa vs. Boys' Rum Tour or Fishing Charter</h2>
+        <div class="subtitle">
+          Pick the exact tier for the Girls' Spa (on-site, <strong>$0 Uber</strong>) and choose what <strong>Daniel &amp; Colton</strong> want to do during that window — <strong>Casa BACARDÍ Legacy, Mixology, Half-Day Inshore Fishing, or Neither!</strong>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag split">Split Track</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Verify 16+ Spa Rule</span>
+        <span class="tag perk">Standard Uber Saves $$$</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="grid g2">
+      <!-- Girls Spa Choice Panel -->
+      <div class="card" style="border-color:rgba(251,113,133,0.45);">
+        <div class="tags mb-8"><span class="tag split">Girls' Track • On-Site ($0 Uber!)</span><span class="tag todo">Verify 16+ Rule</span></div>
+        <h3>Zen Spa Océano — Caribe Hilton (×3)</h3>
+        <div class="toggle-group mb-8" style="width:100%;">
+          <button class="toggle-btn" id="s10SpaPass" onclick="setSpaChoice('pass')">Day Pass ($165)</button>
+          <button class="toggle-btn" id="s10SpaBundle" onclick="setSpaChoice('bundle')">ResortPass ($435)</button>
+          <button class="toggle-btn" id="s10SpaDirect" onclick="setSpaChoice('direct')">Direct 50m ($465)</button>
+          <button class="toggle-btn" id="s10SpaNone" onclick="setSpaChoice('none')">Skip ($0)</button>
+        </div>
+        <div class="kpi-sub mb-8" id="s10SpaActiveNote" style="color:var(--aqua);font-weight:700;"></div>
+        <ul class="clean">
+          <li><strong>Day Pass Only ($55/pp × 3 = $165):</strong> Dry sauna, steam room, outdoor whirlpool, relaxation lounge, tea/fruit &amp; lockers.</li>
+          <li><strong>ResortPass Bundle ($145/pp × 3 = $435):</strong> Best value! 50-min Zenssage Massage, Zen Facial, OR 45-min Scrub + full Spa Pass!</li>
+          <li><strong>Direct Menu ($155/pp × 3 = $465+):</strong> 50-min Zenssage $155 (80-min $230; Scrub $175; Facials $205–$225).</li>
+          <li><strong>Booking:</strong> Call <code>(787) 721-8433</code> or check <a href="https://www.hilton.com/en/hotels/sjnhihh-caribe-hilton/spa/" target="_blank" rel="noopener">Zen Spa Océano</a> / ResortPass. Verify 16+ rules for Athena!</li>
+        </ul>
+      </div>
+
+      <!-- Boys Rum vs Fishing Choice Panel -->
+      <div class="card" style="border-color:rgba(56,189,248,0.5);">
+        <div class="tags mb-8"><span class="tag split">Boys' Track • Daniel &amp; Colton</span><span class="tag perk">18+ Rum OK</span></div>
+        <h3>Casa BACARDÍ vs. Inshore Fishing (or Neither!)</h3>
+        <div class="toggle-group mb-8" style="width:100%;">
+          <button class="toggle-btn" id="s10BoyLegacy" onclick="setBoysChoice('legacy')">Legacy ($95)</button>
+          <button class="toggle-btn" id="s10BoyMix" onclick="setBoysChoice('mixology')">Mixology ($185)</button>
+          <button class="toggle-btn" id="s10BoyFish" onclick="setBoysChoice('fishing')">Fishing ($525)</button>
+          <button class="toggle-btn" id="s10BoyNone" onclick="setBoysChoice('none')">Neither ($0)</button>
+        </div>
+        <div class="kpi-sub mb-8" id="s10BoyActiveNote" style="color:var(--sky);font-weight:700;"></div>
+        <ul class="clean">
+          <li><strong>Casa BACARDÍ Legacy (~$95 total):</strong> 2 × ($40 + 11.5% tax) + ferry/snacks. 50-min heritage, tasting &amp; welcome cocktail.</li>
+          <li><strong>Casa BACARDÍ Mixology (~$185 total):</strong> 2 × ($80 + 11.5% tax) + ferry/snacks. 75-min class making 2 cocktails + welcome drink!</li>
+          <li><strong>Half-Day Inshore Fishing (~$525/boat est.):</strong> ~4 hrs tarpon/snook/harbor fishing charter (confirm exact boat quote &amp; tip!).</li>
+          <li><strong>Neither ($0):</strong> Save the cash &amp; chill at the resort pool/cove — adds straight to everyone's leftover budget!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-16 soft" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+      <div>
+        <div class="kpi-label">Combined Split-Afternoon Total</div>
+        <div class="kpi-val aqua-txt" id="s10CombinedTotal">$620</div>
+        <div class="kpi-sub" id="s10CombinedSub">Girls' Spa + Boys' Track</div>
+      </div>
+      <div style="max-width:600px;font-size:0.84rem;color:var(--muted);">
+        <strong style="color:var(--text);">Colton's Extra Solo / Opt-In Idea (Big Night Out OSJ):</strong> Clearly labeled as an opt-in priority (PR drinking age is <strong>18+</strong>). Toggle it directly on Slide 4's Activity Matrix or from his own personal budget slice.
+        <div style="margin-top:6px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text);font-weight:600;">
+            <input type="checkbox" id="s10ChkBigNight" style="width:16px;height:16px;accent-color:var(--aqua);" onchange="toggleAct('big_night_osj', this.checked)" />
+            Include Colton's Big Night Out OSJ ($150 est.) in Group Cap
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 11: TRANSIT WAR ROOM ==================== -->
+  <section class="slide" data-title="Travel Costs: Uber vs Rental Car">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Getting Around • Interactive</div>
+        <h2>No-Rental (UberXL / Split Uber) vs. Rental + Parking</h2>
+        <div class="subtitle">
+          Compare your actual activity-driven rideshare costs (using <strong>UberXL only for 5-person moves</strong> and cheaper <strong>UberX for 2–3 person splits!</strong>) directly against a <strong>2-Day East-Side Rental</strong> or a <strong>Full 5-Night Rental + Caribe Hilton Parking</strong>.
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag decision">Decision Needed</span>
+        <span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">Plug Real Rental Quote</span>
+        <span class="tag perk">Self-Park $25/nt • Valet $32/nt</span>
+      </div>
+    </div>
+
+    <div class="decision-strip" data-ds="true"></div>
+
+    <div class="card highlight mb-8" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:0.74rem;text-transform:uppercase;color:var(--aqua);font-weight:800;">Pick How We Get Around (Updates Slide 3 Budget!)</div>
+        <div style="font-size:0.82rem;color:var(--muted);">No-Rental Uber is the likely winner unless you stack 2+ out-of-metro days.</div>
+      </div>
+      <div class="toggle-group">
+        <button class="toggle-btn" id="trBtnUber" onclick="setTransitMode('uber')">No-Rental (UberXL / X)</button>
+        <button class="toggle-btn" id="trBtn2Day" onclick="setTransitMode('rent2')">2-Day Rental + Hybrid Uber</button>
+        <button class="toggle-btn" id="trBtn5Day" onclick="setTransitMode('rent5')">Full 5-Night Rental</button>
+      </div>
+    </div>
+
+    <div class="grid g3 mt-12">
+      <div class="card" id="trCardUber">
+        <h3>Plan A: No-Rental Rideshare</h3>
+        <div class="kpi-val aqua-txt" id="trCostUber">$0</div>
+        <div class="kpi-sub">PR rides only (excl. $120 ORD drive)</div>
+        <ul class="clean mt-12">
+          <li><strong>SJU ↔ Caribe Hilton (×2, XL):</strong> ~$65 total (~$30–$35 ea way w/ tip)</li>
+          <li><strong>Old San Juan (×2, XL):</strong> ~$40 total (~$20 ea way)</li>
+          <li><strong>Dinner — Vianda/Casita (×2, XL):</strong> ~$36 total (~$18 ea way)</li>
+          <li><strong>Escambrón Beach:</strong> ~$0–$16 (walkable! optional hop)</li>
+          <li><strong>Split — Boys' Rum/Pier 2 (×2, UberX):</strong> ~$24 (standard car!)</li>
+          <li><strong>Split — Girls' Spa:</strong> <strong>$0</strong> (on-site!)</li>
+          <li id="trBioUberLine"><strong>Bio Bay Return Fix:</strong> Covered in Pickup upgrade or pre-booked van</li>
+        </ul>
+      </div>
+
+      <div class="card" id="trCard2Day">
+        <h3>Plan B: 2-Day East-Side Rental</h3>
+        <div class="kpi-val sky-txt" id="trCost2Day">$0</div>
+        <div class="kpi-sub">Best of both worlds (El Yunque + Bio Bay + groceries)</div>
+        <ul class="clean mt-12">
+          <li><strong>2-Day SUV/Pickup + Fees:</strong> <strong id="tr2Base">$0</strong> (editable below or Slide 16)</li>
+          <li><strong>Caribe Hilton Parking (2 nights):</strong> <strong id="tr2Park">$0</strong></li>
+          <li><strong>Gas + PR-66 Tolls (East Side):</strong> ~$35</li>
+          <li><strong>Remaining Uber Hops (SJU/OSJ/Dinner/Split):</strong> ~$165</li>
+          <li><strong>Convenience:</strong> Huge win if doing <strong>El Yunque + Luquillo + Bio Bay + grocery/picnic run!</strong></li>
+        </ul>
+      </div>
+
+      <div class="card" id="trCard5Day">
+        <h3>Plan C: Full 5-Night Rental</h3>
+        <div class="kpi-val amber-txt" id="trCost5Day">$0</div>
+        <div class="kpi-sub">Maximum freedom, most extra fees</div>
+        <ul class="clean mt-12">
+          <li><strong>5-Day SUV/Pickup + Fees:</strong> <strong id="tr5Base">$0</strong> (editable below or Slide 16)</li>
+          <li><strong>Caribe Hilton Parking (5 nights):</strong> <strong id="tr5Park">$0</strong></li>
+          <li><strong>Gas + Tolls (Metro + East Side):</strong> ~$55</li>
+          <li><strong>OSJ / Escambrón / Vianda ($10) Lot Parking:</strong> ~$30</li>
+          <li><strong>Watchout:</strong> Old San Juan streets are narrow &amp; hard to park; add mandatory PR insurance/fees when quoting!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-16 soft">
+      <h3>Plug In Live Rental Quotes (Updates All 3 Cards, Slide 3 &amp; Slide 16)</h3>
+      <div class="grid g3">
+        <div class="control-row" style="border:none;">
+          <label>Rental Daily Rate (All-in w/ fees)<span class="control-meta">2026 SJU SUVs/pickups ~$49–$106/day</span></label>
+          <input type="number" id="trDailyRate" min="35" max="200" step="5" style="width:90px;" oninput="state.transit.dailyRate=+this.value||0; persistAndRender({skipTodoRebuild:true});" />
+        </div>
+        <div class="control-row" style="border:none;">
+          <label>Caribe Hilton Parking Type<span class="control-meta">Verified 2026 published rates</span></label>
+          <select id="trParkType" onchange="state.transit.parkType=this.value; persistAndRender();">
+            <option value="self">Self-Park ($25/night)</option>
+            <option value="valet">Valet ($32/night)</option>
+          </select>
+        </div>
+        <div class="control-row" style="border:none;">
+          <label>Add Optional Airport XL Buffer<span class="control-meta">Extra local hops / surge cushion</span></label>
+          <input type="number" id="trExtraBuffer" min="0" max="200" step="10" style="width:90px;" oninput="state.transit.uberBuffer=+this.value||0; persistAndRender({skipTodoRebuild:true});" />
+        </div>
+      </div>
+      <div class="callout amber mt-12" id="trVerdictBox"></div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 12: CLUSTER MAP ==================== -->
+  <section class="slide" data-title="Day-by-Day Cluster Map">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Draft Itinerary Framework</div>
+        <h2>Smart Neighborhood Clustering (Less Time in Traffic)</h2>
+        <div class="subtitle">
+          Not locked yet — this shows how grouping nearby stops saves rideshare/drive costs, avoids back-to-back snorkeling fatigue, and respects <strong>Vianda &amp; Casita's closed nights!</strong>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag perk">Open-Night Safe</span>
+        <span class="tag confirmed">Zero Back-to-Back Snorkel</span>
+      </div>
+    </div>
+
+    <div class="card mb-8">
+      <h3>San Juan → East-Side Distance &amp; Cluster Sketch</h3>
+      <svg viewBox="0 0 820 155" style="width:100%;height:auto;background:#0b1526;border-radius:10px;border:1px solid rgba(255,255,255,0.08);">
+        <path d="M 85 95 Q 190 55 280 82 T 470 88 T 725 82" fill="none" stroke="rgba(45,212,191,0.45)" stroke-width="4" stroke-dasharray="7 6"/>
+        <circle cx="85" cy="40" r="11" fill="#c084fc"/>
+        <text x="85" y="21" fill="#e9d5ff" font-size="11" text-anchor="middle" font-weight="bold">Casa BACARDÍ</text>
+        <text x="85" y="61" fill="#94a3b8" font-size="10" text-anchor="middle">20m Ferry from Pier 2</text>
+        <line x1="85" y1="51" x2="105" y2="85" stroke="#c084fc" stroke-width="2" stroke-dasharray="3 3"/>
+        <circle cx="115" cy="94" r="13" fill="#38bdf8"/>
+        <text x="115" y="123" fill="#e0f2fe" font-size="11" text-anchor="middle" font-weight="bold">Old San Juan</text>
+        <text x="115" y="137" fill="#94a3b8" font-size="10" text-anchor="middle">Forts • Pier 2 • ~10m</text>
+        <circle cx="280" cy="82" r="16" fill="#2dd4bf" stroke="#fff" stroke-width="2"/>
+        <text x="280" y="54" fill="#99f6e4" font-size="12" text-anchor="middle" font-weight="bold">★ Caribe Hilton / Escambrón</text>
+        <text x="280" y="114" fill="#94a3b8" font-size="10" text-anchor="middle">Home Base • Walk to Cove • Spa</text>
+        <circle cx="385" cy="92" r="11" fill="#fb7185"/>
+        <text x="385" y="120" fill="#fecdd3" font-size="11" text-anchor="middle" font-weight="bold">Vianda / Casita</text>
+        <text x="385" y="134" fill="#94a3b8" font-size="10" text-anchor="middle">Santurce / Miramar • ~10m</text>
+        <circle cx="480" cy="86" r="10" fill="#fbbf24"/>
+        <text x="480" y="64" fill="#fde68a" font-size="11" text-anchor="middle" font-weight="bold">SJU Airport</text>
+        <text x="480" y="113" fill="#94a3b8" font-size="10" text-anchor="middle">~15–20m from Hotel</text>
+        <circle cx="620" cy="86" r="12" fill="#4ade80"/>
+        <text x="620" y="62" fill="#bbf7d0" font-size="11" text-anchor="middle" font-weight="bold">El Yunque</text>
+        <text x="620" y="113" fill="#94a3b8" font-size="10" text-anchor="middle">~45–60m East</text>
+        <circle cx="735" cy="82" r="13" fill="#818cf8"/>
+        <text x="735" y="57" fill="#c7d2fe" font-size="11" text-anchor="middle" font-weight="bold">Fajardo Bio Bay</text>
+        <text x="735" y="111" fill="#94a3b8" font-size="10" text-anchor="middle">Las Croabas • ~60m</text>
+      </svg>
+    </div>
+
+    <div class="grid g3 mt-12">
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 1 • Sat, Jan 30</span><span class="tag confirmed">Arrival</span></div>
+        <ul class="clean">
+          <li>Fly ORD → SJU (<code>SEEHBW</code>); UberXL to Caribe Hilton.</li>
+          <li>Drop bags (4 PM check-in; explore cove/pool/piña colada!).</li>
+          <li>Casual first-night dinner (Condado/resort). <em>Both Vianda &amp; Casita open Sat if preferred.</em></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 2 • Sun, Jan 31</span><span class="tag aqua-txt">Water + OSJ</span></div>
+        <ul class="clean">
+          <li><strong>Morning:</strong> Guided Turtle Snorkel (Escambrón — calmest water!).</li>
+          <li><strong>Afternoon:</strong> Old San Juan Forts ($50 cashless) + wander.</li>
+          <li><strong>Evening Option:</strong> <strong>Family Nice Dinner!</strong> <em>Both Vianda &amp; Casita OPEN Sunday!</em></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 3 • Mon, Feb 1</span><span class="tag split">East-Side Day</span></div>
+        <ul class="clean">
+          <li><strong>Morning–Afternoon:</strong> El Yunque + Luquillo lunch kiosks.</li>
+          <li><strong>Night:</strong> Fajardo Bio Bay (Spring slot: 6:15 or 8:30 PM!).</li>
+          <li><em>Note: Vianda is CLOSED Mon; Casita Miramar OPEN Mon.</em></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 4 • Tue, Feb 2</span><span class="tag split">Split + Chill</span></div>
+        <ul class="clean">
+          <li><strong>Morning:</strong> Resort pool + optional <strong>DIY Cove Snorkel &amp; picnic</strong>.</li>
+          <li><strong>Afternoon Split:</strong> Girls → Zen Spa Océano ($0 Uber) | Boys → Casa BACARDÍ (18+) or Fishing!</li>
+          <li><em>Note: BOTH Vianda &amp; Casita CLOSED Tuesday!</em></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 5 • Wed, Feb 3</span><span class="tag perk">Finale Night</span></div>
+        <ul class="clean">
+          <li>Flex day: beach, souvenir runs, Colton's opt-in picks / food crawl.</li>
+          <li><strong>Evening Finale:</strong> <strong>Vianda Dinner (OPEN Wed!)</strong> w/ Resy credit! <em>(Casita CLOSED Wed!)</em></li>
+        </ul>
+      </div>
+      <div class="day-card">
+        <div class="day-head"><span class="day-num">Day 6 • Thu, Feb 4</span><span class="tag confirmed">Depart</span></div>
+        <ul class="clean">
+          <li>Check out by <strong>12:00 PM</strong> (late-out fees start at $50 @ 1 PM).</li>
+          <li>Last morning dip / coffee + UberXL to SJU.</li>
+          <li>Check family "Back to Normal Life Cash-Money" balances!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 13: APP ROADMAP ==================== -->
+  <section class="slide" data-title="Companion App Blueprint (Locked)">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Slide 17 Decision • Officially Locked</div>
+        <h2>Prate Trip Companion App: Build It!</h2>
+        <div class="subtitle">
+          This deck gets everyone aligned at dinner tonight. Next weekend + your week off work, we build the standalone <strong>Zero-Dependency Vanilla JS + Cursor</strong> companion app — equal parts <em>real budget tool</em> and <em>game-jam fun!</em>
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag locked">App: Build It!</span>
+        <span class="tag confirmed">No-Bloat Web App</span>
+      </div>
+    </div>
+
+    <div class="grid g3">
+      <div class="card green-border">
+        <div class="tags mb-8"><span class="tag confirmed">Three-State Budget Meter</span></div>
+        <h3>Green · Amber · Red</h3>
+        <ul class="clean">
+          <li><strong class="ok-txt">Green — Under Budget:</strong> Base Budget left + live <strong>"Back to Normal Life Cash-Money"</strong> payout (<strong>50¢</strong> per unspent dollar!).</li>
+          <li><strong class="amber-txt">Amber — Piggy Bank Shield:</strong> Base budget is $0, personal savings absorbing overage — warns before next swipe!</li>
+          <li><strong class="coral-txt">Red — IOU Territory:</strong> Piggy bank empty; logs exact debt owed to Mom &amp; Dad on both user &amp; Admin views.</li>
+        </ul>
+      </div>
+
+      <div class="card sky-border">
+        <div class="tags mb-8"><span class="tag perk">Receipt &amp; Admin UX</span></div>
+        <h3>Effortless Splitting &amp; Sync</h3>
+        <ul class="clean">
+          <li><strong>3 Split Modes:</strong> Equal, By Person/% (auto-balancing remainder!), or Itemized (2 drinks vs. 1!).</li>
+          <li><strong>Duplicate Alert Queue:</strong> Matching merchant + date + total flags for <strong>Daniel &amp; Jessica's Admin view</strong> (<em>Merge</em> vs. <em>Keep Separate</em>).</li>
+          <li><strong>Fake Receipt Test First:</strong> Fast offline QA + manual price/category override tags before live API keys.</li>
+          <li><strong>Base Packing List:</strong> Edit/delete defaults + Restore Defaults + Share/Import JSON (<em>Overwrite / Merge / Cherry-Pick</em>).</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-color:rgba(192,132,252,0.5);">
+        <div class="tags mb-8"><span class="tag split">Dual-Scope Sports Ticker</span></div>
+        <h3>Global + Personal Alert Feed</h3>
+        <ul class="clean">
+          <li><strong>Global Family Feed:</strong> Countdowns (<em>"3 days to pack!"</em>, <em>"6 hrs until Vianda!"</em>), public donations &amp; <strong>Twitch-style falling money rain</strong>!</li>
+          <li><strong>Personal Feed (User Hub):</strong> Individual reminders (<em>"Spa in 4 hrs"</em>, <em>"Closed-toe shoes tomorrow for Bacardí"</em>) + private nudges (<em>"Over budget — $225 in IOU money"</em>).</li>
+          <li><strong>Fun Without Shaming:</strong> Exact IOU amounts stay on Personal + Admin views; public feed stays playful!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid g2 mt-16">
+      <div class="card highlight">
+        <div class="tags mb-8"><span class="tag perk">Game-Jam Polish Layer</span><span class="tag split">1 Rig, 3 Views</span></div>
+        <h3>Paper-Doll Avatar &amp; Scene-Themed App</h3>
+        <ul class="clean">
+          <li><strong>4-Layer Character Rig:</strong> (1) Cute human or animal base → (2) Personal hair/makeup/outfit/prop → (3) Activity override gear → (4) Scene backdrop.</li>
+          <li><strong>Context-Aware Theming:</strong> Beach swimsuit + piña colada, snorkel + goggles at Escambrón, explorer hat at El Morro, spa robe at Zen Spa, rum barrels at Casa BACARDÍ, disco vibe for night out!</li>
+          <li><strong>Zero Wasted Art:</strong> Same avatar renders full-size (Customizer), hero-size (Personal Hub), and portrait badge (Family Overview).</li>
+        </ul>
+      </div>
+
+      <div class="card sky-border">
+        <div class="tags mb-8"><span class="tag confirmed">Awareness, Not Snoopy</span></div>
+        <h3>Family Overview + Vibe / Check-In Pills</h3>
+        <ul class="clean">
+          <li><strong>At-a-Glance Portraits:</strong> See who's at the beach, forts, spa, or Bacardí straight from their themed avatar portrait — zero map stalking required!</li>
+          <li><strong>Status Tags:</strong> Tiny tag distinguishes <code>Per Plan</code> (scheduled itinerary block) vs. <code>Checked in 25m ago</code> (live manual tap).</li>
+          <li><strong>One-Tap "Switch Vibe / Check In":</strong> Flip plans in seconds (e.g., heading to the club or calling an Uber early) so everyone stays aligned &amp; safe.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card mt-16 soft">
+      <h3>Phased Build Roadmap (Next Weekend → Departure)</h3>
+      <div class="grid g4 mt-12">
+        <div class="card"><h4>v1 • Local-First Slice</h4><p style="font-size:0.8rem;color:var(--muted);margin:0;">ES Modules + <code>test.html</code> harness: budget/dinner engines, 3-state meter, receipt split/override stubs, packing list + JSON sync.</p></div>
+        <div class="card"><h4>v1.5 • Auth &amp; Cloud Sync</h4><p style="font-size:0.8rem;color:var(--muted);margin:0;">Free-tier email magic links (skip SMS OTP fees!) + Admin "Sync with Family Budget" queue for all 5 devices.</p></div>
+        <div class="card"><h4>v2 • Ticker, Chat &amp; Pings</h4><p style="font-size:0.8rem;color:var(--muted);margin:0;">Group chat, dual-scope ticker, <code>Per Plan</code> / check-in pills &amp; falling-money gift celebrations.</p></div>
+        <div class="card"><h4>v2.5+ • Avatars &amp; Geofence</h4><p style="font-size:0.8rem;color:var(--muted);margin:0;">4-layer Affinity SVG/Canvas paper-doll avatars + scene themes + opt-in proximity alerts!</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 14: PRICE VERIFICATION & TO-DO TRACKER (NEW!) ==================== -->
+  <section class="slide" data-title="To-Do: Check Real Prices">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Action Dashboard • Daniel &amp; Jessica</div>
+        <h2>To-Do: Price Verification &amp; Live Quote Inputs</h2>
+        <div class="subtitle">
+          One central place to replace ballpark estimates with <strong>real booking totals, confirmation notes &amp; perk checks</strong>. Typing a real price here instantly updates the <strong>$2,000 Cap, Wallets, Dinner Calc &amp; Exportable JSON</strong> across the whole deck!
+        </div>
+      </div>
+      <div class="tags">
+        <span class="tag todo" id="todoRemainingBadge">TO-DO: — Left</span>
+        <button class="btn sm amber" onclick="resetOverridesOnly()">Reset to First Guesses</button>
+        <button class="btn sm primary" onclick="saveAsStarter()">Save Real Prices</button>
+      </div>
+    </div>
+
+    <div class="grid g4 mb-8">
+      <div class="card orange-border">
+        <div class="kpi-label">Open To-Do Items</div>
+        <div class="kpi-val orange-txt" id="todoOpenCount">0</div>
+        <div class="kpi-sub">Still awaiting check / real quote</div>
+      </div>
+      <div class="card green-border">
+        <div class="kpi-label">Confirmed / Verified</div>
+        <div class="kpi-val ok-txt" id="todoDoneCount">0</div>
+        <div class="kpi-sub">Checked off by Daniel or Jessica</div>
+      </div>
+      <div class="card sky-border">
+        <div class="kpi-label">Live Variance vs. Starter</div>
+        <div class="kpi-val sky-txt" id="todoVariance">$0</div>
+        <div class="kpi-sub">Real prices minus our first guesses</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">Room 2 Breakfast Risk Memo</div>
+        <div class="kpi-val amber-txt">~$0–$300</div>
+        <div class="kpi-sub">Ask w/ Brooklyn Gold #2074546348 at desk</div>
+      </div>
+    </div>
+
+    <div class="card mt-12">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;">Done</th>
+              <th>Item &amp; Slide</th>
+              <th>Where the Price Came From</th>
+              <th class="num" style="width:92px;">Est. ($)</th>
+              <th class="num" style="width:110px;">Real ($)</th>
+              <th>Notes / Conf. # / Status</th>
+            </tr>
+          </thead>
+          <tbody id="todoTrackerBody"></tbody>
+        </table>
+      </div>
+      <div class="small-note">
+        Auto-saves to browser storage and exports inside <strong>Plan JSON</strong> so you and Jessica can share updated quotes through Discord! Leave <em>Real ($)</em> blank (or match Est.) to stick with the baseline estimate.
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SLIDE 15: CHECKLIST ==================== -->
+  <section class="slide" data-title="Family Action Tracker">
+    <div class="slide-header">
+      <div>
+        <div class="kicker">Next Steps &amp; Deadlines</div>
+        <h2>Family Action Tracker (Before Jan 30, 2027)</h2>
+        <div class="subtitle">Check items off as the family locks them down — saves automatically in your browser.</div>
+      </div>
+      <div class="tags">
+        <span class="tag warn">Free Hotel Cancel: Jan 27, 2027</span>
+        <span class="tag confirmed">Flight: SEEHBW</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="grid g2" id="checklistContainer"></div>
+    </div>
+
+    <div class="card mt-16 soft">
+      <h3>Key Numbers &amp; Offline Backup Reference</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Item</th><th>Code / Reference</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>American Airlines Flights</td><td><code>SEEHBW</code></td><td>$1,577.50 total (ORD ↔ SJU)</td></tr>
+            <tr><td>Caribe Hilton — Room 1 (1 King)</td><td><code>#3144155702</code></td><td>Daniel &amp; Jessica · 300,000 pts · $0 cash · Free cancel Jan 27</td></tr>
+            <tr><td>Caribe Hilton — Room 2 (2 Doubles)</td><td><code>#3138387551</code></td><td>Brooklyn (added), Colton, Athena · 300,000 pts · $0 cash</td></tr>
+            <tr><td>Canceled Cash Backup Booking</td><td><code>#1587486876</code></td><td>Confirms old <code>#3144938383</code> ($5,369.00) canceled</td></tr>
+            <tr><td>Daniel Hilton Gold / Points</td><td><code>#3008530986</code></td><td>600 pts remaining · Guarantee card Amex ending <code>0199</code></td></tr>
+            <tr><td>Brooklyn Hilton Gold</td><td><code>#2074546348</code></td><td>Active! Bring photo ID + Gold # to Room 2 check-in</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="btn" id="prevBtn" onclick="goSlide(currentSlide - 1)">← Prev</button>
+  <div class="progress-track-segs" id="progressSegs" role="navigation" aria-label="Quick jump to slide"></div>
+  <div class="slide-counter" id="slideCounter">1 / 16</div>
+  <button class="btn primary" id="nextBtn" onclick="goSlide(currentSlide + 1)">Next →</button>
+</nav>
+
+<!-- Slide Jump Drawer -->
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="if(event.target===this) toggleDrawer()">
+  <div class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;">Jump to Slide</h3>
+      <button class="btn sm" onclick="toggleDrawer()">✕ Close</button>
+    </div>
+    <div id="jumpList"></div>
+  </div>
+</div>
+
+<!-- JSON Import / Export Modal -->
+<div class="modal-backdrop" id="planModal" onclick="if(event.target===this) closePlanModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="margin:0;">Export / Import Family Plan (JSON)</h3>
+      <button class="btn sm" onclick="closePlanModal()">✕</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:0;">
+      Share your customized budget, dinner order, travel choice, checked activities <strong>AND all filled-in To-Do prices/notes</strong> in Discord! Importing a JSON snapshot updates the live deck immediately (you can still click <em>Reset to Default</em> anytime).
+    </p>
+    <textarea id="jsonTextarea" class="json-box" spellcheck="false"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:flex-end;">
+      <button class="btn sm" onclick="downloadJson()">Download .json</button>
+      <button class="btn sm" onclick="copyText(document.getElementById('jsonTextarea').value, 'JSON copied for Discord!')">Copy JSON</button>
+      <button class="btn sm primary" onclick="importJsonFromBox()">Load JSON Into Live Deck</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const STORAGE_KEY_LIVE = "prate_sj_v13_live_state";
+  const STORAGE_KEY_BASE = "prate_sj_v13_family_baseline";
+  const STORAGE_KEY_CHK  = "prate_sj_v13_checklist";
+
+  const FLIGHTS_TOTAL = 1577.50;
+  const ORD_GROUND    = 120.00;
+  const DEFAULT_MASTER_BUDGET = 6000.00; // Master OOP cash budget target
+  const SOFT_CAP      = 2000.00;
+
+  // Restaurant pricing grounded in verified Dec 2026 official menus:
+  // Vianda drinks: https://www.viandapr.com/drinks -> cocktails $16-$19 (avg $17.88 -> $18 default), beer $9, NA $8!
+  // Casita Miramar: cocktails $14-$17 ($15.50 avg), mocktail $12, desserts ~$10 est.
+  const RESTAURANTS = {
+    vianda: {
+      name: "Vianda (Santurce)",
+      tierLabel: "Default • Top Tier",
+      appPrice: 22,
+      drinkPrice: 18,     // verified $16-$19 (8-cocktail menu avg $17.88)
+      mocktailPrice: 8,   // verified $8 NA Mojito / Lemonades & Sodas
+      entrees: { value: 26, standard: 42, splurge: 58 }, // Dec 2026 menu ($19–$66)
+      dessertPrice: 12.5, // verified $12-$13
+      note: "Vianda avg ~$22 app • VERIFIED $16–$19 cocktails ($18 def.) • $19–$66 entrees"
+    },
+    casita: {
+      name: "Casita Miramar (Miramar)",
+      tierLabel: "Toggle • Tier Below",
+      appPrice: 15,
+      drinkPrice: 15.5,   // exact menu cocktails $14–$17
+      mocktailPrice: 12,  // exact menu mocktail $12
+      entrees: { value: 27, standard: 34, splurge: 42 }, // exact menu ($24–$44)
+      dessertPrice: 10,   // est.
+      note: "Casita avg ~$15 app • VERIFIED $14–$17 cocktails • $24–$44 entrees"
+    }
+  };
+
+  // Activity baseline ($90 + $245 + $425 + remaining items = $2,030 pre-dinner!)
+  const DEFAULT_ACTIVITIES = [
+    { id: "snorkel_guide", title: "Guided Turtle Snorkel (Escambrón)", price: 245, checked: true, slide: 7, badge: "confirmed", badgeText: "Non-Swimmer OK", todoId: "snorkel_guide", desc: "~1.5 hrs from shore, life vests + GoPro video incl. (~$49/pp est., 5 pax). No truck incl." },
+    { id: "snorkel_diy",   title: "Escambrón DIY Snorkel Session",    price: 90,  checked: true, slide: 7, badge: "decision",  badgeText: "Split Day?", todoId: "snorkel_diy", desc: "Self-paced gear rental day right next to Caribe Hilton. No truck incl. Drop to save $90!" },
+    { id: "bio_bay",       title: "Laguna Grande Bio Bay (Fajardo)",  price: 425, pricePickup: 725, checked: true, slide: 8, badge: "decision", badgeText: "Ride Decision", todoId: "bio_bay", desc: "Evening kayak tour (dynamic Self-Drive vs. w/ Hotel Pickup). Late-night Uber scarce!" },
+    { id: "osj_forts",     title: "Old San Juan Forts (El Morro + SC)", price: 50, checked: true, slide: 9, badge: "confirmed", badgeText: "Card Only", desc: "NPS Standard Pass $10/pp × 5 (ages 16+ = Athena included), valid 24 hrs for both forts." },
+    { id: "el_yunque",     title: "El Yunque + El Portal / Waterslides", price: 260, checked: true, slide: 10, badge: "perk", badgeText: "East-Side Pair", todoId: "el_yunque", desc: "PR-191 is free; El Portal $8/pp ($40) + guided waterfall/rainforest buffer est. Pair w/ Bio Bay!" },
+    { id: "girls_spa",     title: "Girls' Zen Spa Océano (ResortPass ×3)", price: 435, checked: true, slide: 11, badge: "split", badgeText: "Split • $0 Uber", todoId: "girls_spa", desc: "3 × $145 ResortPass (50-min massage/facial/scrub + sauna/steam/whirlpool). Verify 16+!" },
+    { id: "boys_bacardi",  title: "Boys' Casa BACARDÍ (18+ ×2 + Ferry)", price: 185, checked: true, slide: 11, badge: "split", badgeText: "Split • 18+", todoId: "boys_bacardi", desc: "Daniel & Colton Mixology Class ($80 + tax ea ≈ $178) + ferry/snacks. Legacy Tour is ~$89 total." },
+    { id: "food_walk",     title: "Old San Juan Street Food / Luquillo Kiosks", price: 180, checked: true, slide: 13, badge: "confirmed", badgeText: "Group Bite", todoId: "food_walk", desc: "Casual group lunch stops (alcapurrias, mofongo, piraguas, coffee) across OSJ & East-Side day." },
+    { id: "cove_beach",    title: "Beach/Pool Day + Local Groceries & Snacks", price: 160, checked: true, slide: 7, badge: "perk", badgeText: "Picnic Fund", todoId: "cove_beach", desc: "Water, snacks, reef-safe sunscreen, picnic supplies & ice for Caribe Hilton / Escambrón days." },
+    { id: "fishing_opt",   title: "Optional: Half-Day Fishing Charter", price: 525, checked: false, slide: 11, badge: "decision", badgeText: "Opt-In / Buddy", desc: "Daniel's opt-in pick (per boat ~4 hrs). Leave unchecked unless 2+ commit or budget clears." },
+    { id: "big_night_osj", title: "Optional: Big Night Out OSJ (Colton)", price: 150, checked: false, slide: 11, badge: "split", badgeText: "Opt-In", desc: "Colton's opt-in night priority — buddy-up or individual slice (PR drinking age is 18+)." }
+  ];
+
+  // Unified Price Verification & To-Do definitions
+  // kind: "activity" | "bio_bay" | "vianda_drink" | "vianda_mock" | "casita_dessert" | "rental_day" | "resy_check" | "memo"
+  const TODO_ITEMS = [
+    { id: "vianda_drink",   label: "Vianda Cocktail Avg ($/drink)",      slide: 6,  kind: "vianda_drink",   est: 18,  source: "VERIFIED viandapr.com/drinks ($16–$19; avg $17.88; beer $9)", defaultDone: true,  hint: "Check wine/beer mix vs $18 cocktail avg" },
+    { id: "vianda_mock",    label: "Vianda NA / Mocktail ($/drink)",     slide: 6,  kind: "vianda_mock",    est: 8,   source: "VERIFIED viandapr.com/drinks (NA Mojito & Sodas = $8)", defaultDone: true, hint: "Already verified" },
+    { id: "resy_enroll",    label: "Amex Resy Credit (Q1 2027)",         slide: 6,  kind: "resy_check",     est: -100, source: "Resy badge VERIFIED Dec 2026 on BOTH venues! Enroll Plat card.", defaultDone: false, hint: "Confirm enrollment + badge at booking + carry Visa" },
+    { id: "vianda_park",    label: "Vianda Next-Door Lot (if driving)",  slide: 6,  kind: "memo",           est: 10,  source: "Resy listing ($10/car next door)", defaultDone: true, hint: "Ignore if taking UberXL" },
+    { id: "casita_dessert", label: "Casita Miramar Dessert ($/ea)",      slide: 6,  kind: "casita_dessert", est: 10,  source: "Not published — ballpark est. $9–$12", defaultDone: false, hint: "Confirm if ordering Casita desserts" },
+    { id: "snorkel_guide",  label: "Guided Turtle Snorkel (×5)",         slide: 7,  kind: "activity",       est: 245, source: "2026 market $39–$59/pp (~$49/pp est.)", defaultDone: false, hint: "Plug receipt + confirm life vests for kids" },
+    { id: "snorkel_diy",    label: "Escambrón DIY Snorkel Rental",       slide: 7,  kind: "activity",       est: 90,  source: "Gear rental est. ($18–$45/pp; parking $7)", defaultDone: false, hint: "Enter real quote or uncheck on Slide 4" },
+    { id: "bio_bay",        label: "Bio Bay Active Quote (×5)",          slide: 8,  kind: "bio_bay",        est: 425, source: "Self-Drive ~$425 vs Pickup ~$725 est.", defaultDone: false, hint: "Confirm 225 lb rule + Feb 1 slot shift!" },
+    { id: "el_yunque",      label: "El Yunque + Tour/Portal Total",      slide: 10,  kind: "activity",       est: 260, source: "PR-191 free; El Portal $40 (×5) + tour est.", defaultDone: false, hint: "Set to $40 if doing pure DIY drive" },
+    { id: "girls_spa",      label: "Girls' Zen Spa Océano (×3)",         slide: 11, kind: "activity",       est: 435, source: "ResortPass $145/pp est. (direct $155+)", defaultDone: false, hint: "Verify Athena (16+) eligibility + tips!" },
+    { id: "boys_bacardi",   label: "Boys' Casa BACARDÍ (×2 + ferry)",    slide: 11, kind: "activity",       est: 185, source: "Mixology $80+tax ea ≈$178 + ferry (Legacy ~$95)", defaultDone: false, hint: "Update based on Legacy vs Mixology pick" },
+    { id: "food_walk",      label: "OSJ Street Food / Luquillo Kiosks",  slide: 13, kind: "activity",       est: 180, source: "Casual lunch ballpark est.", defaultDone: false, hint: "Adjust once lunch spots chosen" },
+    { id: "cove_beach",     label: "Beach / Groceries / Picnic Fund",    slide: 7,  kind: "activity",       est: 160, source: "Snacks, water, sunscreen ballpark est.", defaultDone: false, hint: "Adjust after Walmart/SuperMax list" },
+    { id: "rental_day",     label: "Rental SUV/Pickup ($/day all-in)",   slide: 12, kind: "rental_day",     est: 75,  source: "2026 SJU range ~$49–$106/day w/ fees", defaultDone: false, hint: "Paste real quote w/ PR insurance/taxes" },
+    { id: "room2_bfast",    label: "Room 2 Extra Breakfasts (Memo)",     slide: 2,  kind: "memo",           est: 0,   source: "Ask desk w/ Brooklyn Gold #2074546348 (worst ~$280–$300)", defaultDone: false, hint: "Not deducted from pool — track at check-in!" }
+  ];
+
+  const DEFAULT_CHECKLIST = [
+    { id: "c1", owner: "Jessica, Colton, Athena", text: "Enroll in Hilton Honors Gold via existing Amex Platinum cards (use Discord message on Slide 2)." },
+    { id: "c2", owner: "Daniel & Jessica", text: "Both Vianda & Casita Miramar show Resy-credit eligible (Dec 2026) — verify Q1 2027 Platinum enrollment, book table (Sun Jan 31 / Wed Feb 3 for Vianda!), and pack a backup Visa." },
+    { id: "c3", owner: "Daniel", text: "Decide Bio Bay mode (Self-Drive + Rental vs. $725 Pickup) & lock Winter/Spring launch slot + check 225 lb rules." },
+    { id: "c4", owner: "Daniel", text: "Book Guided Turtle Snorkel morning slot (~2 wks ahead) — confirm life vests for Colton & Athena!" },
+    { id: "c5", owner: "Brooklyn", text: "Keep photo ID + Gold #2074546348 handy for Room 2 (#3138387551) check-in & courtesy breakfast ask." },
+    { id: "c6", owner: "Jessica / Girls", text: "Verify Zen Spa Océano 16+ booking rule for Athena & lock afternoon spa slots." },
+    { id: "c7", owner: "All 5", text: "Set up base packing items: reef-safe sunscreen, water shoes (Bio Bay/El Yunque), closed-toe shoes (Bacardí), contacts if snorkeling." },
+    { id: "c8", owner: "Daniel", text: "Keep offline copies of AA SEEHBW, #3144155702, #3138387551, & cancel #1587486876; mark Jan 27 free-cancel date!" }
+  ];
+
+  const DEFAULT_TODOS = {};
+  TODO_ITEMS.forEach(item => {
+    DEFAULT_TODOS[item.id] = { done: !!item.defaultDone, actual: null, note: "" };
+  });
+
+  const OSJ_PRICES = { diy: 50, guided: 270, none: 0 };
+  const EL_YUNQUE_PRICES = { diy: 40, standard: 260, waterslides: 475, none: 0 };
+  const SPA_PRICES = { pass: 165, bundle: 435, direct: 465, none: 0 };
+  const BOYS_PRICES = { legacy: 95, mixology: 185, fishing: 525, none: 0 };
+
+  const DEFAULT_STATE = {
+    version: 16,
+    masterBudget: 6000,
+    bioMode: "self",          // "self" ($425) | "pickup" ($725) | "none" ($0)
+    choices: {
+      snorkel: "both",        // "both" | "guided" | "diy" | "none"
+      osj: "diy",             // "diy" | "guided" | "none"
+      elYunque: "standard",   // "diy" | "standard" | "waterslides" | "none"
+      spa: "bundle",          // "pass" | "bundle" | "direct" | "none"
+      boys: "mixology"        // "legacy" | "mixology" | "fishing" | "none"
+    },
+    applyAirlineCredit: false,
+    activities: DEFAULT_ACTIVITIES.map(a => ({ id: a.id, checked: a.checked })),
+    dinner: {
+      restaurant: "vianda",   // "vianda" | "casita"
+      apps: 2,
+      drinksPerAdult: 2,
+      mocktails: 0,
+      entreeTier: "standard",
+      desserts: 0,
+      tipPct: 20,
+      applyResy: true
+    },
+    transit: {
+      mode: "uber",           // "uber" | "rent2" | "rent5"
+      dailyRate: 75,
+      parkType: "self",       // "self" ($25/nt) | "valet" ($32/nt)
+      uberBuffer: 0
+    },
+    todos: DEFAULT_TODOS
+  };
+
+  function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return deepClone(fallback);
+      return JSON.parse(raw);
+    } catch { return deepClone(fallback); }
+  }
+
+  let baseline = loadJson(STORAGE_KEY_BASE, DEFAULT_STATE);
+  window.state = loadJson(STORAGE_KEY_LIVE, baseline);
+  let checklistState = loadJson(STORAGE_KEY_CHK, {});
+
+  function normalizeState(s) {
+    if (!s || typeof s !== "object") s = deepClone(DEFAULT_STATE);
+    if (typeof s.masterBudget !== "number" || Number.isNaN(s.masterBudget) || s.masterBudget <= 0) s.masterBudget = DEFAULT_MASTER_BUDGET;
+    if (!s.dinner) s.dinner = deepClone(DEFAULT_STATE.dinner);
+    if (!s.transit) s.transit = deepClone(DEFAULT_STATE.transit);
+    if (!Array.isArray(s.activities)) s.activities = deepClone(DEFAULT_STATE.activities);
+    if (!s.choices || typeof s.choices !== "object") s.choices = deepClone(DEFAULT_STATE.choices);
+    else s.choices = Object.assign(deepClone(DEFAULT_STATE.choices), s.choices);
+    if (!s.todos || typeof s.todos !== "object") s.todos = deepClone(DEFAULT_TODOS);
+    TODO_ITEMS.forEach(item => {
+      if (!s.todos[item.id]) s.todos[item.id] = { done: !!item.defaultDone, actual: null, note: "" };
+    });
+    return s;
+  }
+  state = normalizeState(state);
+
+  function fmt(n) {
+    const sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+  }
+  function fmtExact(n) {
+    const sign = n < 0 ? "-" : "";
+    return sign + "$" + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function getTodoActual(id) {
+    const entry = state.todos[id];
+    if (!entry || entry.actual === null || entry.actual === "" || Number.isNaN(+entry.actual)) return null;
+    return +entry.actual;
+  }
+
+  function getEffectiveRestaurant(key) {
+    const base = deepClone(RESTAURANTS[key] || RESTAURANTS.vianda);
+    if (key === "vianda") {
+      const dOv = getTodoActual("vianda_drink");
+      const mOv = getTodoActual("vianda_mock");
+      if (dOv !== null) base.drinkPrice = dOv;
+      if (mOv !== null) base.mocktailPrice = mOv;
+    } else if (key === "casita") {
+      const dsOv = getTodoActual("casita_dessert");
+      if (dsOv !== null) base.dessertPrice = dsOv;
+    }
+    return base;
+  }
+
+  function calcDinner(restaurantKey, d) {
+    const r = getEffectiveRestaurant(restaurantKey);
+    const apps = r.appPrice * d.apps;
+    const entrees = r.entrees[d.entreeTier] * 5;
+    const desserts = r.dessertPrice * d.desserts;
+    const mocktails = r.mocktailPrice * d.mocktails;
+    const foodSub = apps + entrees + desserts + mocktails;
+    const alcSub = r.drinkPrice * d.drinksPerAdult * 4; // 4 adults, excludes Athena (16)
+    const preTax = foodSub + alcSub;
+    const foodTax = foodSub * 0.07;
+    const alcTax = alcSub * 0.115;
+    const tip = preTax * (d.tipPct / 100);
+    const gross = preTax + foodTax + alcTax + tip;
+    const credit = d.applyResy ? 100 : 0;
+    const net = Math.max(0, gross - credit);
+    return { r, apps, entrees, desserts, mocktails, foodSub, alcSub, preTax, foodTax, alcTax, tip, gross, credit, net };
+  }
+
+  function calcTransit() {
+    const t = state.transit;
+    const parkRate = t.parkType === "valet" ? 32 : 25;
+    const bioNote = state.bioMode === "pickup" ? "Included in Bio Bay w/ Pickup ($725 est.)" : "Not incl. late-night Fajardo return!";
+    const uberBase = 65 + 40 + 36 + 10 + 24 + (t.uberBuffer || 0);
+    const r2Base = t.dailyRate * 2;
+    const r2Park = parkRate * 2;
+    const rent2Total = r2Base + r2Park + 35 + 165 + (t.uberBuffer || 0);
+    const r5Base = t.dailyRate * 5;
+    const r5Park = parkRate * 5;
+    const rent5Total = r5Base + r5Park + 55 + 30;
+
+    let active = uberBase;
+    let label = "No-Rental (UberXL / X)";
+    if (t.mode === "rent2") { active = rent2Total; label = "2-Day Rental + Hybrid"; }
+    if (t.mode === "rent5") { active = rent5Total; label = "Full 5-Night Rental"; }
+    return { uberBase, r2Base, r2Park, rent2Total, r5Base, r5Park, rent5Total, active, label, parkRate, bioNote };
+  }
+
+  function getActivityPrice(act) {
+    if (act.id === "bio_bay") {
+      if (state.bioMode === "none") return 0;
+      const ov = getTodoActual("bio_bay");
+      if (ov !== null) return ov;
+      return state.bioMode === "pickup" ? act.pricePickup : act.price;
+    }
+    if (act.id === "osj_forts") {
+      return OSJ_PRICES[state.choices.osj] ?? act.price;
+    }
+    if (act.id === "el_yunque") {
+      const ov = getTodoActual("el_yunque");
+      if (ov !== null) return ov;
+      return EL_YUNQUE_PRICES[state.choices.elYunque] ?? act.price;
+    }
+    if (act.id === "girls_spa") {
+      const ov = getTodoActual("girls_spa");
+      if (ov !== null) return ov;
+      return SPA_PRICES[state.choices.spa] ?? act.price;
+    }
+    if (act.id === "boys_bacardi") {
+      const ov = getTodoActual("boys_bacardi");
+      if (ov !== null) return ov;
+      if (state.choices.boys === "fishing" || state.choices.boys === "none") return 0;
+      return BOYS_PRICES[state.choices.boys] ?? act.price;
+    }
+    if (act.id === "fishing_opt") {
+      return BOYS_PRICES.fishing;
+    }
+    if (act.todoId) {
+      const ov = getTodoActual(act.todoId);
+      if (ov !== null) return ov;
+    }
+    return act.price;
+  }
+
+  function getTodoBaseEstimate(item) {
+    if (item.id === "bio_bay") return state.bioMode === "pickup" ? 725 : 425;
+    return item.est;
+  }
+
+  function computeTodoStats() {
+    let open = 0, done = 0, variance = 0;
+    TODO_ITEMS.forEach(item => {
+      const entry = state.todos[item.id] || { done: false, actual: null };
+      if (entry.done) done++; else open++;
+      if (item.kind === "activity" || item.kind === "bio_bay") {
+        const ov = getTodoActual(item.id);
+        if (ov !== null) variance += (ov - getTodoBaseEstimate(item));
+      }
+    });
+    return { open, done, total: TODO_ITEMS.length, variance };
+  }
+
+  function renderTodoTable() {
+    const tbody = document.getElementById("todoTrackerBody");
+    tbody.innerHTML = TODO_ITEMS.map(item => {
+      const entry = state.todos[item.id] || { done: false, actual: null, note: "" };
+      const est = getTodoBaseEstimate(item);
+      const isResy = item.kind === "resy_check";
+      const isMemo = item.kind === "memo";
+      const actualVal = isResy ? (state.dinner.applyResy ? -100 : 0) : (entry.actual === null || entry.actual === undefined ? "" : entry.actual);
+      const inputHtml = isResy
+        ? `<label style="font-size:0.78rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+             <input type="checkbox" ${state.dinner.applyResy ? "checked" : ""} onchange="state.dinner.applyResy=this.checked; persistAndRender();" />
+             ${state.dinner.applyResy ? "−$100 ON" : "$0 OFF"}
+           </label>`
+        : `<input type="number" class="inline-input" step="any" min="0" placeholder="${est}" value="${actualVal}"
+             oninput="setTodoActual('${item.id}', '${item.kind}', this.value)" />`;
+      return `<tr class="${entry.done ? "todo-done" : "todo-open"}">
+        <td><input type="checkbox" style="width:17px;height:17px;accent-color:var(--orange);cursor:pointer;"
+              ${entry.done ? "checked" : ""} onchange="toggleTodoDone('${item.id}', this.checked)" /></td>
+        <td>
+          <strong>${item.label}</strong>
+          <div style="font-size:0.72rem;margin-top:2px;">
+            <span class="tag ${entry.done ? "confirmed" : "todo"}" style="font-size:0.62rem;padding:2px 6px;">${entry.done ? "Done" : "To-Do"}</span>
+            <a href="#" style="margin-left:6px;" onclick="goSlide(${item.slide - 1});return false;">Slide ${item.slide} →</a>
+          </div>
+        </td>
+        <td style="font-size:0.78rem;color:var(--muted);">${item.source}${item.hint ? `<div style="font-size:0.72rem;color:var(--dim);">${item.hint}</div>` : ""}</td>
+        <td class="num" style="color:var(--muted);">${isMemo && est === 0 ? "Memo" : fmt(est)}</td>
+        <td class="num">${inputHtml}</td>
+        <td><input type="text" class="note-input" placeholder="Note / Conf. #..." value="${escapeAttr(entry.note || "")}"
+              oninput="setTodoNote('${item.id}', this.value)" /></td>
+      </tr>`;
+    }).join("");
+  }
+
+  function escapeAttr(str) {
+    return String(str).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+
+  function renderAll(opts = {}) {
+    // 1. Activities sum
+    let actBaseTotal = 0;
+    const actMap = new Map(state.activities.map(x => [x.id, !!x.checked]));
+    DEFAULT_ACTIVITIES.forEach(a => {
+      if (actMap.get(a.id)) actBaseTotal += getActivityPrice(a);
+    });
+
+    // 2. Dinner
+    const din = calcDinner(state.dinner.restaurant, state.dinner);
+    const otherDinKey = state.dinner.restaurant === "vianda" ? "casita" : "vianda";
+    const otherDin = calcDinner(otherDinKey, state.dinner);
+
+    // 3. Transit & Master OOP -> Family Spending Money
+    const tr = calcTransit();
+    const airlineOffset = state.applyAirlineCredit ? 200 : 0;
+    const fixedFlightsOrd = FLIGHTS_TOTAL + ORD_GROUND;
+    const fixedPlusTransit = fixedFlightsOrd + tr.active - airlineOffset;
+    const masterBudget = Number(state.masterBudget) || DEFAULT_MASTER_BUDGET;
+    const poolTotal = masterBudget - fixedPlusTransit;
+    const baseSlicePerPerson = poolTotal / 5;
+    const dailyPerPerson = baseSlicePerPerson / 5;
+
+    const groupTotal = actBaseTotal + din.net;
+    const capDelta = groupTotal - SOFT_CAP;
+    const poolLeft = poolTotal - groupTotal;
+    const perPersonLeft = poolLeft / 5;
+
+    // 4. To-Do Stats
+    const tStats = computeTodoStats();
+    const todoPill = document.getElementById("hudTodoPill");
+    todoPill.innerHTML = tStats.open > 0
+      ? `To-Do: <strong>${tStats.open} left</strong>`
+      : `To-Do: <strong>All Verified!</strong>`;
+    todoPill.className = "hud-pill clickable " + (tStats.open > 0 ? "todo" : "ok");
+    document.getElementById("todoRemainingBadge").textContent = tStats.open > 0 ? `TO-DO: ${tStats.open} Left` : "ALL VERIFIED";
+    document.getElementById("todoRemainingBadge").className = "tag " + (tStats.open > 0 ? "todo" : "confirmed");
+    document.getElementById("todoOpenCount").textContent = tStats.open;
+    document.getElementById("todoDoneCount").textContent = `${tStats.done} / ${tStats.total}`;
+    const varEl = document.getElementById("todoVariance");
+    varEl.textContent = (tStats.variance > 0 ? "+" : "") + fmt(tStats.variance);
+    varEl.className = "kpi-val " + (tStats.variance > 0 ? "coral-txt" : (tStats.variance < 0 ? "ok-txt" : "sky-txt"));
+
+    if (!opts.skipTodoRebuild) renderTodoTable();
+
+    // Top HUD
+    // Total Trip Cost/Value pill (distinct from OOP target)
+    const _valRoomsRetail = 3940.36;
+    const _valGoldBfast = 280;
+    const _valTotalCost = masterBudget + _valRoomsRetail + din.credit + airlineOffset + _valGoldBfast;
+    const totalValPill = document.getElementById("hudTotalValuePill");
+    if (totalValPill) {
+      totalValPill.innerHTML = `Total Trip Cost: <strong>~${fmt(_valTotalCost)}</strong>`;
+    }
+
+    const budgetPill = document.getElementById("hudBudgetPill");
+    budgetPill.innerHTML = `Cash Budget: <strong>${fmt(masterBudget)}</strong>`;
+    budgetPill.className = "hud-pill " + (poolLeft >= 0 ? "ok" : "over");
+    const capPill = document.getElementById("hudCapPill");
+    capPill.innerHTML = `Group Limit: <strong>${fmt(groupTotal)} / $2,000</strong>`;
+    capPill.className = "hud-pill " + (capDelta > 0 ? "over" : "ok");
+    document.getElementById("hudTransitPill").innerHTML = `Travel Costs: <strong>${fmt(tr.active)}</strong>`;
+
+    // Slide 1
+    document.getElementById("s1MasterBudget").textContent = fmt(masterBudget);
+    document.getElementById("s1DerivedPool").textContent = fmt(poolTotal);
+    document.getElementById("s1DerivedPoolSub").textContent = `${fmt(baseSlicePerPerson)}/person (${fmtExact(dailyPerPerson)}/day)`;
+
+    // Compute clean Food / Drinks / Activities categories for Master Budgeteer
+    const FOOD_IDS = new Set(["food_walk", "cove_beach"]);
+    let actsOnlyTotal = 0, casualFoodTotal = 0;
+    const activeActRows = [];
+    const PALETTE = ["#f97316", "#3b82f6", "#ec4899", "#22c55e", "#a855f7", "#facc15", "#ef4444", "#06b6d4", "#84cc16", "#f43f5e"];
+
+    DEFAULT_ACTIVITIES.forEach(a => {
+      if (!actMap.get(a.id)) return;
+      const pr = getActivityPrice(a);
+      if (FOOD_IDS.has(a.id)) {
+        casualFoodTotal += pr;
+      } else {
+        actsOnlyTotal += pr;
+        activeActRows.push({ id: a.id, title: a.title, price: pr, slide: a.slide });
+      }
+    });
+    activeActRows.sort((a, b) => b.price - a.price);
+
+    // Split dinner net cost proportionally into Food vs. Drinks (after -$100 Resy credit applied to food first, then drinks)
+    const dinFoodGross = din.foodSub + din.foodTax + (din.preTax > 0 ? din.tip * (din.foodSub / din.preTax) : 0);
+    const dinDrinkGross = din.alcSub + din.alcTax + (din.preTax > 0 ? din.tip * (din.alcSub / din.preTax) : 0);
+    const dinFoodNet = Math.max(0, dinFoodGross - din.credit);
+    const dinDrinkNet = Math.max(0, dinDrinkGross - Math.max(0, din.credit - dinFoodGross));
+
+    const foodTotal = casualFoodTotal + dinFoodNet;
+    const drinksTotal = dinDrinkNet;
+    const unallocatedLeft = poolLeft; // leftover inside $6K master budget
+    const isOverMaster = unallocatedLeft < 0;
+
+    // Slide 3 KPIs + Health Badge
+    const healthBadge = document.getElementById("mbHealthBadge");
+    const statusBanner = document.getElementById("mbStatusBanner");
+    if (isOverMaster) {
+      healthBadge.textContent = `Over Budget (+${fmt(-unallocatedLeft)})`;
+      healthBadge.className = "tag warn";
+      statusBanner.className = "callout coral";
+      statusBanner.innerHTML = `<strong>Over Your ${fmt(masterBudget)} Master Budget by ${fmt(-unallocatedLeft)}!</strong> Fixed flights/transit (${fmt(fixedPlusTransit)}) + planned group items (${fmt(groupTotal)}) exceed your ceiling. Check the <strong>Easy Ways to Save Money on Slide 4</strong> or adjust your Master OOP Target above.`;
+    } else if (unallocatedLeft < 600) {
+      healthBadge.textContent = `Getting Tight (${fmt(unallocatedLeft)})`;
+      healthBadge.className = "tag decision";
+      statusBanner.className = "callout amber";
+      statusBanner.innerHTML = `<strong>Getting Tight — ${fmt(unallocatedLeft)} Unallocated (${fmt(perPersonLeft)}/person):</strong> Everything fits inside ${fmt(masterBudget)}, leaving a small cushion for extra meals, tips &amp; souvenirs. Keep an eye on daily burn inside the app!`;
+    } else {
+      healthBadge.textContent = `On Budget (${fmt(unallocatedLeft)} left)`;
+      healthBadge.className = "tag confirmed";
+      statusBanner.className = "callout green";
+      statusBanner.innerHTML = `<strong>Planned On Budget!</strong> After Flights/ORD (${fmt(fixedFlightsOrd)}), Travel Costs (${fmt(tr.active)}), Activities (${fmt(actsOnlyTotal)}), Food (${fmt(foodTotal)}) &amp; Drinks (${fmt(drinksTotal)}), you still have <strong>${fmt(unallocatedLeft)} (${fmt(perPersonLeft)}/person)</strong> for extra meals, souvenirs &amp; "Normal Cash-Money" payouts!`;
+    }
+
+    document.getElementById("mGroupTotal").textContent = fmt(groupTotal);
+    document.getElementById("mGroupTotal").className = "kpi-val " + (capDelta > 0 ? "coral-txt" : "ok-txt");
+    document.getElementById("mCapDelta").textContent = capDelta > 0
+      ? `${fmt(capDelta)} OVER $2,000 limit`
+      : `${fmt(-capDelta)} UNDER $2,000 limit`;
+    document.getElementById("mCapCard").className = "card " + (capDelta > 0 ? "coral-border" : "green-border");
+
+    document.getElementById("mPoolLeft").textContent = fmt(poolLeft);
+    document.getElementById("mPoolLeft").className = "kpi-val " + (isOverMaster ? "coral-txt" : "ok-txt");
+    document.getElementById("mPoolPerPerson").textContent = `${fmt(perPersonLeft)}/person (${fmt(perPersonLeft / 5)}/day)`;
+
+    if (document.activeElement !== document.getElementById("mMasterBudgetInput")) {
+      document.getElementById("mMasterBudgetInput").value = masterBudget;
+    }
+    document.getElementById("mPrTransitTotal").textContent = fmt(fixedPlusTransit);
+    document.getElementById("mPrTransitSub").textContent = `$1,697.50 flights/ORD + ${fmt(tr.active)} ${tr.label}${airlineOffset ? " − $200" : ""}`;
+    document.getElementById("mDerivedPool").textContent = fmt(poolTotal);
+    document.getElementById("mDerivedPoolSub").textContent = `${fmtExact(baseSlicePerPerson)}/person · ${fmtExact(dailyPerPerson)}/person/day`;
+    document.getElementById("chkAirlineCredit").checked = !!state.applyAirlineCredit;
+
+    // Master Budgeteer Donut & Stacked Bar
+    const cats = [
+      { label: "Flights & ORD", val: Math.max(0, fixedFlightsOrd - airlineOffset), color: "#3b82f6", txt: "#ffffff" },
+      { label: "Travel Costs",    val: tr.active, color: "#facc15", txt: "#0f172a" },
+      { label: "Activities",    val: actsOnlyTotal, color: "#a855f7", txt: "#ffffff" },
+      { label: "Food",          val: foodTotal, color: "#f97316", txt: "#0f172a" },
+      { label: "Drinks",        val: drinksTotal, color: "#ec4899", txt: "#ffffff" },
+      { label: "Buffer / Left", val: Math.max(0, unallocatedLeft), color: "#22c55e", txt: "#052e16" }
+    ];
+    const catDenom = Math.max(1, cats.reduce((s, c) => s + c.val, 0));
+    document.getElementById("mbDonutTargetLbl").textContent = fmt(masterBudget);
+
+    // Build SVG Donut
+    const R = 64, CX = 90, CY = 90, CIRC = 2 * Math.PI * R;
+    let offset = 0;
+    const circles = cats.filter(c => c.val > 0).map(c => {
+      const frac = c.val / catDenom;
+      const dash = frac * CIRC;
+      const seg = `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="${c.color}" stroke-width="24"
+        stroke-dasharray="${dash.toFixed(2)} ${CIRC.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}"
+        transform="rotate(-90 ${CX} ${CY})" />`;
+      offset += dash;
+      return seg;
+    }).join("");
+    document.getElementById("mbDonutSvg").innerHTML = circles + `
+      <circle cx="${CX}" cy="${CY}" r="48" fill="#16243b"/>
+      <text x="${CX}" y="${CY - 4}" text-anchor="middle" fill="#f3f7fc" font-size="16" font-weight="800">${fmt(masterBudget)}</text>
+      <text x="${CX}" y="${CY + 13}" text-anchor="middle" fill="#a6b7d0" font-size="9.5" font-weight="600">${isOverMaster ? "OVER BUDGET" : "CASH BUDGET"}</text>`;
+
+    document.getElementById("mbDonutLegend").innerHTML = cats.map(c => {
+      const pct = ((c.val / catDenom) * 100).toFixed(1);
+      return `<div class="legend-item" style="margin-bottom:6px;">
+        <span style="display:flex;align-items:center;gap:7px;"><span class="legend-dot" style="background:${c.color};"></span>${c.label}</span>
+        <span><strong>${fmt(c.val)}</strong> <span style="color:var(--dim);font-size:0.72rem;">(${pct}%)</span></span>
+      </div>`;
+    }).join("");
+
+    document.getElementById("mbMainStackedBar").innerHTML = cats.filter(c => c.val > 0).map(c => {
+      const pct = (c.val / catDenom) * 100;
+      const lbl = pct >= 9 ? `${Math.round(pct)}%` : "";
+      return `<div class="stacked-seg" style="width:${pct.toFixed(2)}%;background:${c.color};color:${c.txt || '#051622'};" title="${c.label}: ${fmt(c.val)} (${pct.toFixed(1)}%)">${lbl}</div>`;
+    }).join("");
+
+    document.getElementById("mbCatCards").innerHTML = cats.map(c => {
+      const pct = (c.val / masterBudget) * 100;
+      return `<div class="legend-item">
+        <span style="display:flex;align-items:center;gap:6px;"><span class="legend-dot" style="background:${c.color};"></span><span style="color:var(--muted);">${c.label}</span></span>
+        <strong>${fmt(c.val)}</strong>
+      </div>`;
+    }).join("");
+
+    // Slide 3 Wallets
+    const travelers = [
+      { name: "Daniel",   extra: 0,   role: "Parent Pool" },
+      { name: "Jessica",  extra: 0,   role: "Parent Pool" },
+      { name: "Brooklyn", extra: 100, role: "Choice A +$100" },
+      { name: "Colton",   extra: 100, role: "Choice A +$100" },
+      { name: "Athena",   extra: 100, role: "Choice A +$100" }
+    ];
+    document.getElementById("walletGrid").innerHTML = travelers.map(p => {
+      const totalStart = baseSlicePerPerson + p.extra;
+      const baseRemain = perPersonLeft;
+      const totalRemain = baseRemain + p.extra;
+      const stateClass = baseRemain >= 0 ? "ok-txt" : (totalRemain >= 0 ? "amber-txt" : "coral-txt");
+      const barColor = baseRemain >= 0 ? "#4ade80" : (totalRemain >= 0 ? "#fbbf24" : "#fb7185");
+      const pct = Math.max(0, Math.min(100, (totalRemain / Math.max(1, totalStart)) * 100));
+      const cashBack = Math.max(0, totalRemain * 0.5);
+      const statusTxt = baseRemain >= 0
+        ? (p.extra ? `On track • ${fmt(cashBack)} Normal Cash-Money if saved` : "Base OK")
+        : (totalRemain >= 0 ? "Savings covering extra spend" : `IOU: ${fmt(-totalRemain)}`);
+      return `<div class="card soft">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${p.name}</strong><span style="font-size:0.7rem;color:var(--dim);">${p.role}</span>
+        </div>
+        <div class="kpi-val ${stateClass}" style="font-size:1.3rem;">${fmt(totalRemain)}</div>
+        <div class="meter"><div style="width:${pct}%;background:${barColor};"></div></div>
+        <div style="font-size:0.72rem;color:var(--muted);">Share left: ${fmt(baseRemain)} (${fmt(baseRemain / 5)}/day) · Started: ${fmt(totalStart)}</div>
+        <div style="font-size:0.72rem;margin-top:4px;" class="${stateClass}">${statusTxt}</div>
+      </div>`;
+    }).join("");
+
+    // ==================== SLIDE 4: MASTER BUDGETEER PART 2 ====================
+    document.getElementById("mb2ActCount").textContent = `${activeActRows.length} Active Activities`;
+    document.getElementById("mb2ActTotal").textContent = `${fmt(actsOnlyTotal)} (${((actsOnlyTotal / Math.max(1, masterBudget)) * 100).toFixed(1)}% of $6K)`;
+
+    document.getElementById("mb2ActStackedBar").innerHTML = activeActRows.length
+      ? activeActRows.map((a, idx) => {
+          const pct = (a.price / Math.max(1, actsOnlyTotal)) * 100;
+          const col = PALETTE[idx % PALETTE.length];
+          return `<div class="stacked-seg" style="width:${pct.toFixed(2)}%;background:${col};" title="${a.title}: ${fmt(a.price)} (${pct.toFixed(1)}%)">${pct >= 12 ? Math.round(pct) + "%" : ""}</div>`;
+        }).join("")
+      : `<div class="stacked-seg" style="width:100%;background:rgba(255,255,255,0.08);color:var(--dim);">No activities checked</div>`;
+
+    document.getElementById("mb2ActRankedList").innerHTML = activeActRows.length
+      ? activeActRows.map((a, idx) => {
+          const pctAct = (a.price / Math.max(1, actsOnlyTotal)) * 100;
+          const pct6k  = (a.price / Math.max(1, masterBudget)) * 100;
+          const col = PALETTE[idx % PALETTE.length];
+          return `<div class="hbar-row">
+            <div class="hbar-head">
+              <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:${col};margin-right:6px;"></span><strong>${a.title}</strong> <a href="#" style="font-size:0.72rem;" onclick="goSlide(${a.slide - 1});return false;">S${a.slide} →</a></span>
+              <span><strong>${fmt(a.price)}</strong> <span style="color:var(--dim);font-size:0.72rem;">(${pctAct.toFixed(0)}% of acts · ${pct6k.toFixed(1)}% of $6K)</span></span>
+            </div>
+            <div class="hbar-track"><div class="hbar-fill" style="width:${pctAct.toFixed(1)}%;background:${col};"></div></div>
+          </div>`;
+        }).join("")
+      : `<div class="small-note">Check activities on Slide 5 to see their live breakdown here.</div>`;
+
+    // Amex & Loyalty Value Waterfall
+    const roomsRetail = 3940.36; // Verified savings vs Hilton Sale baseline
+    const resySaved = din.credit; // $100 if checked
+    const airSaved = airlineOffset; // $200 if checked
+    const goldBfastEst = 280; // ~2 guests × $28/day × 5 mornings (conservative Room 1 guaranteed!)
+    const totalAmexHelp = roomsRetail + resySaved + airSaved + goldBfastEst;
+    const totalCashTarget = masterBudget;
+    const totalRetailTrip = totalCashTarget + totalAmexHelp;
+    const pctCovered = (totalAmexHelp / Math.max(1, totalRetailTrip)) * 100;
+
+    document.getElementById("mb2AmexSavedBadge").textContent = `${fmt(totalAmexHelp)} Perks/Pts Saved`;
+    document.getElementById("mb2RetailVal").textContent = fmt(totalRetailTrip);
+    document.getElementById("mb2AmexTotal").textContent = `−${fmt(totalAmexHelp)}`;
+    document.getElementById("mb2CashPaid").textContent = fmt(totalCashTarget);
+    document.getElementById("mb2PctSaved").textContent = `${pctCovered.toFixed(0)}% of trip value covered by points & perks`;
+
+    document.getElementById("mb2ValueTableBody").innerHTML = `
+      <tr><td><strong>Caribe Hilton (2 Rooms × 5 Nights)</strong><div style="font-size:0.72rem;color:var(--dim);">600,000 Hilton pts (5th Night Free!)</div></td><td class="num">${fmtExact(roomsRetail)}</td><td class="num ok-txt">−${fmtExact(roomsRetail)}</td><td class="num"><strong>$0.00</strong></td></tr>
+      <tr><td><strong>Hilton Gold Breakfast (Room 1 Guar.)</strong><div style="font-size:0.72rem;color:var(--dim);">~2 guests × $28/day × 5 mornings</div></td><td class="num">~$280.00</td><td class="num ok-txt">−~$280.00</td><td class="num"><strong>$0.00</strong></td></tr>
+      <tr><td><strong>Flights (AA SEEHBW) + ORD</strong><div style="font-size:0.72rem;color:var(--dim);">ORD ↔ SJU + $120 drive/park</div></td><td class="num">${fmtExact(fixedFlightsOrd)}</td><td class="num ok-txt">${airSaved ? "−$200.00" : "$0.00"}</td><td class="num"><strong>${fmtExact(fixedFlightsOrd - airSaved)}</strong></td></tr>
+      <tr><td><strong>Amex Resy Credit (Dinner)</strong><div style="font-size:0.72rem;color:var(--dim);">${din.r.name} (verify Q1!)</div></td><td class="num">${resySaved ? "$100.00" : "$0.00"}</td><td class="num ok-txt">${resySaved ? "−$100.00" : "$0.00"}</td><td class="num"><strong>In Pool</strong></td></tr>
+      <tr><td><strong>Travel Costs (${tr.label})</strong></td><td class="num">${fmtExact(tr.active)}</td><td class="num">—</td><td class="num"><strong>${fmtExact(tr.active)}</strong></td></tr>
+      <tr><td><strong>Shared Pool &amp; Activities</strong><div style="font-size:0.72rem;color:var(--dim);">Covers food, drinks, tours &amp; spending money</div></td><td class="num">${fmtExact(poolTotal)}</td><td class="num">—</td><td class="num"><strong>${fmtExact(poolTotal)}</strong></td></tr>
+    `;
+
+    document.getElementById("mb2AmexVerdict").innerHTML =
+      `<strong>The Amex Headline:</strong> Without Hilton points &amp; Amex perks, this 5-person Caribe Hilton trip would push <strong>~${fmt(totalRetailTrip)}</strong>. Your <strong>600,000 points + Gold breakfast + Resy/Airline credits</strong> knocked off <strong>~${fmt(totalAmexHelp)} (${pctCovered.toFixed(0)}%)</strong> so your family hits Puerto Rico inside <strong>${fmt(totalCashTarget)} OOP</strong>!`;
+
+    // Quick Squeeze Levers
+    const _spaNowForSq = actMap.get("girls_spa") ? getActivityPrice(DEFAULT_ACTIVITIES.find(x=>x.id==="girls_spa")) : 0;
+    document.getElementById("mb2SqueezeCards").innerHTML = [
+      { title: "Switch Dinner → Casita", save: Math.max(0, calcDinner("vianda", state.dinner).net - calcDinner("casita", state.dinner).net), note: "Same order, lower tier", action: "setRestaurant('casita')" },
+      { title: "Drop DIY Snorkel", save: actMap.get("snorkel_diy") ? getActivityPrice(DEFAULT_ACTIVITIES.find(x=>x.id==="snorkel_diy")) : 0, note: "Keep Guided Turtle Tour!", action: "toggleAct('snorkel_diy', false)" },
+      { title: "Bio Bay → Self-Drive", save: (actMap.get("bio_bay") && state.bioMode === "pickup") ? 300 : 0, note: "Only if renting a car!", action: "setBioChoice('self')" },
+      { title: "Spa → Day Pass (×3)", save: (actMap.get("girls_spa") && state.choices.spa !== "pass") ? Math.max(0, _spaNowForSq - 165) : 0, note: "Sauna/whirlpool lounge", action: "setSpaChoice('pass')" }
+    ].map(l => `<div class="card">
+      <div style="font-size:0.84rem;font-weight:700;">${l.title}</div>
+      <div class="kpi-val ${l.save > 0 ? "ok-txt" : ""}" style="font-size:1.2rem;">${l.save > 0 ? "Saves " + fmt(l.save) : "Already Lean"}</div>
+      <div class="kpi-sub mb-8">${l.note}</div>
+      ${l.save > 0 ? `<button class="btn sm primary" onclick="${l.action}">Apply Now</button>` : `<span class="tag confirmed">Done</span>`}
+    </div>`).join("");
+
+    // Slide 4 Banner + Activities    // Slide 4 Banner + Activities
+    const capBanner = document.getElementById("capAlertBanner");
+    capBanner.className = capDelta > 0 ? "callout coral" : "callout green";
+    capBanner.innerHTML = capDelta > 0
+      ? `<strong>OVER $2,000 Soft Cap by ${fmt(capDelta)}:</strong> Pre-dinner activities = <strong>${fmt(actBaseTotal)}</strong> + Live Dinner (<strong>${din.r.name}</strong>) = <strong>${fmt(din.net)}</strong> → Total <strong>${fmt(groupTotal)}</strong>. Try switching to <em>Casita Miramar</em> on Slide 5 (saves <strong>${fmt(din.net - otherDin.net)}</strong>!), dropping DIY Snorkel (<strong>−$90</strong>), or adjusting drinks/appetizers.`
+      : `<strong>Within $2,000 Soft Cap!</strong> ${fmt(-capDelta)} cushion left (${fmt(actBaseTotal)} activities + ${fmt(din.net)} dinner).`;
+
+    document.getElementById("activityListContainer").innerHTML = DEFAULT_ACTIVITIES.map(a => {
+      const checked = !!actMap.get(a.id);
+      const pr = getActivityPrice(a);
+      const bioSuffix = a.id === "bio_bay" ? (state.bioMode === "pickup" ? " (w/ Pickup)" : " (Self-Drive)") : "";
+      const todoEntry = a.todoId ? state.todos[a.todoId] : null;
+      const isOverride = a.todoId && getTodoActual(a.todoId) !== null;
+      const statusChip = todoEntry && !todoEntry.done
+        ? `<span class="tag todo" style="cursor:pointer;" onclick="goSlide(14)">To-Do</span>`
+        : (isOverride ? `<span class="tag confirmed">Quote Set</span>` : "");
+      return `<div class="act-item ${checked ? "checked" : ""}">
+        <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleAct('${a.id}', this.checked)" />
+        <div class="act-body">
+          <div class="act-title">
+            <span>${a.title}${bioSuffix}</span>
+            <span class="act-price">${fmt(pr)}</span>
+          </div>
+          <div class="act-desc">${a.desc}</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap;">
+            <span style="display:flex;gap:5px;flex-wrap:wrap;"><span class="tag ${a.badge}">${a.badgeText}</span>${statusChip}</span>
+            <span class="act-link" onclick="goSlide(${a.slide - 1})">Deep Dive (Slide ${a.slide}) →</span>
+          </div>
+        </div>
+      </div>`;
+    }).join("");
+
+    document.getElementById("bioBtnSelf").className = "toggle-btn" + (state.bioMode === "self" ? " active" : "");
+    document.getElementById("bioBtnPickup").className = "toggle-btn" + (state.bioMode === "pickup" ? " active-aqua" : "");
+
+    // Slide 5 Dinner Calculator
+    document.getElementById("dinBtnVianda").className = "toggle-btn" + (state.dinner.restaurant === "vianda" ? " active" : "");
+    document.getElementById("dinBtnCasita").className = "toggle-btn" + (state.dinner.restaurant === "casita" ? " active-aqua" : "");
+    document.getElementById("dinAppPriceNote").textContent = din.r.note;
+    document.getElementById("dinMockNote").textContent = `Vianda verified ${fmt(getEffectiveRestaurant("vianda").mocktailPrice)} · Casita verified ${fmt(getEffectiveRestaurant("casita").mocktailPrice)}`;
+    document.getElementById("dinApps").value = state.dinner.apps;
+    document.getElementById("dinAppsVal").textContent = state.dinner.apps;
+    document.getElementById("dinDrinks").value = state.dinner.drinksPerAdult;
+    document.getElementById("dinDrinksVal").textContent = state.dinner.drinksPerAdult;
+    document.getElementById("dinMocktails").value = state.dinner.mocktails;
+    document.getElementById("dinMocktailsVal").textContent = state.dinner.mocktails;
+    document.getElementById("dinEntreeTier").value = state.dinner.entreeTier;
+    document.getElementById("dinDesserts").value = state.dinner.desserts;
+    document.getElementById("dinDessertsVal").textContent = state.dinner.desserts;
+    document.getElementById("dinTip").value = state.dinner.tipPct;
+    document.getElementById("dinTipVal").textContent = state.dinner.tipPct + "%";
+    document.getElementById("dinResyChk").checked = !!state.dinner.applyResy;
+
+    document.getElementById("dinReceiptHeading").textContent = `${din.r.name} — Estimated Bill (5 People)`;
+    document.getElementById("dinBreakdownBody").innerHTML = `
+      <tr><td>Shared Appetizers (${state.dinner.apps} × ${fmtExact(din.r.appPrice)})</td><td class="num">${fmtExact(din.apps)}</td></tr>
+      <tr><td>Entrees (5 × ${fmtExact(din.r.entrees[state.dinner.entreeTier])})</td><td class="num">${fmtExact(din.entrees)}</td></tr>
+      <tr><td>Alcoholic Drinks (${state.dinner.drinksPerAdult} × 4 adults × ${fmtExact(din.r.drinkPrice)})</td><td class="num">${fmtExact(din.alcSub)}</td></tr>
+      ${state.dinner.mocktails ? `<tr><td>Mocktails / NA (${state.dinner.mocktails} × ${fmtExact(din.r.mocktailPrice)})</td><td class="num">${fmtExact(din.mocktails)}</td></tr>` : ""}
+      ${state.dinner.desserts ? `<tr><td>Shared Desserts (${state.dinner.desserts} × ${fmtExact(din.r.dessertPrice)})</td><td class="num">${fmtExact(din.desserts)}</td></tr>` : ""}
+      <tr><td>PR Tax (7% food/NA + 11.5% alcohol)</td><td class="num">${fmtExact(din.foodTax + din.alcTax)}</td></tr>
+      <tr><td>Tip (${state.dinner.tipPct}% of ${fmtExact(din.preTax)} subtotal)</td><td class="num">${fmtExact(din.tip)}</td></tr>
+      <tr><td><strong>Gross Table Total</strong></td><td class="num"><strong>${fmtExact(din.gross)}</strong></td></tr>
+      <tr><td>Amex Resy Credit (<code>VERIFIED ON RESY</code>)</td><td class="num ok-txt">−${fmtExact(din.credit)}</td></tr>
+      <tr><td><strong>Net Family Dinner Cost (Feeds Budget!)</strong></td><td class="num" style="font-size:1.05rem;color:var(--aqua);"><strong>${fmtExact(din.net)}</strong></td></tr>
+    `;
+
+    const diff = din.net - otherDin.net;
+    const compareText = diff >= 0
+      ? `Switching to <strong>${otherDin.r.name}</strong> with this exact same order drops the net bill to <strong>${fmt(otherDin.net)}</strong> — saving <strong>${fmt(diff)}</strong> (${fmt(diff/5)}/person!).`
+      : `Nice choice: <strong>${din.r.name}</strong> saves <strong>${fmt(-diff)}</strong> vs. <strong>${otherDin.r.name}</strong> (${fmt(otherDin.net)}) on this exact same order!`;
+    document.getElementById("dinCompareCallout").innerHTML = compareText +
+      ` <span style="display:block;margin-top:4px;font-size:0.8rem;">Live impact: Group total is now <strong>${fmt(groupTotal)}</strong> (${capDelta > 0 ? fmt(capDelta) + " over" : fmt(-capDelta) + " under"} $2,000 cap).</span>`;
+
+    // Slide 11 Transit
+    document.getElementById("trBtnUber").className = "toggle-btn" + (state.transit.mode === "uber" ? " active-aqua" : "");
+    document.getElementById("trBtn2Day").className = "toggle-btn" + (state.transit.mode === "rent2" ? " active" : "");
+    document.getElementById("trBtn5Day").className = "toggle-btn" + (state.transit.mode === "rent5" ? " active-coral" : "");
+    document.getElementById("trCardUber").className = "card" + (state.transit.mode === "uber" ? " highlight" : "");
+    document.getElementById("trCard2Day").className = "card" + (state.transit.mode === "rent2" ? " sky-border" : "");
+    document.getElementById("trCard5Day").className = "card" + (state.transit.mode === "rent5" ? " amber-border" : "");
+
+    document.getElementById("trCostUber").textContent = fmt(tr.uberBase);
+    document.getElementById("trCost2Day").textContent = fmt(tr.rent2Total);
+    document.getElementById("tr2Base").textContent = fmt(tr.r2Base);
+    document.getElementById("tr2Park").textContent = `${fmt(tr.r2Park)} (${state.transit.parkType})`;
+    document.getElementById("trCost5Day").textContent = fmt(tr.rent5Total);
+    document.getElementById("tr5Base").textContent = fmt(tr.r5Base);
+    document.getElementById("tr5Park").textContent = `${fmt(tr.r5Park)} (${state.transit.parkType})`;
+    document.getElementById("trBioUberLine").innerHTML = `<strong>Bio Bay Return Fix:</strong> ${tr.bioNote}`;
+    if (document.activeElement !== document.getElementById("trDailyRate")) document.getElementById("trDailyRate").value = state.transit.dailyRate;
+    document.getElementById("trParkType").value = state.transit.parkType;
+    if (document.activeElement !== document.getElementById("trExtraBuffer")) document.getElementById("trExtraBuffer").value = state.transit.uberBuffer;
+
+    const delta5 = tr.rent5Total - tr.uberBase;
+    document.getElementById("trVerdictBox").innerHTML =
+      `<strong>Bottom Line (Cost vs. Ease):</strong> Full 5-Night Rental costs <strong>${fmt(delta5)} more</strong> than No-Rental UberXL/X (parking alone adds <strong>${fmt(tr.r5Park)}</strong> at $${tr.parkRate}/nt!). ` +
+      `<strong>Sweet Spot:</strong> If you stay metro-heavy + buy Bio Bay w/ Pickup ($725 est.), <strong>No-Rental Uber</strong> wins easily on both cost and stress. Only pull a <strong>2-Day Rental (${fmt(tr.rent2Total)})</strong> if you combine El Yunque + Luquillo + Bio Bay + a grocery run!`;
+
+    // Live Decision Strips across Slides 5–11
+    const dsHtml = `
+      <div class="ds-metrics">
+        <span class="ds-item ${capDelta > 0 ? "over" : "ok"}">Group Spend vs $2K Limit: <strong>${fmt(groupTotal)} (${capDelta > 0 ? "+" + fmt(capDelta) + " OVER" : fmt(-capDelta) + " under"})</strong></span>
+        <span class="ds-item">Left / Person: <strong>${fmt(perPersonLeft)} (${fmt(perPersonLeft / 5)}/day)</strong></span>
+        <span class="ds-item">Travel Costs: <strong>${fmt(tr.active)}</strong></span>
+      </div>
+      <div class="ds-actions">
+        <button class="btn sm" onclick="goSlide(2)">Budgeteer (S3)</button>
+        <button class="btn sm" onclick="goSlide(3)">Activities (S4)</button>
+        <button class="btn sm" onclick="goSlide(4)">Matrix (S5)</button>
+      </div>`;
+    document.querySelectorAll('.decision-strip[data-ds="true"]').forEach(el => { el.innerHTML = dsHtml; });
+
+    // Sync Slide 6 Snorkeling controls
+    const gChk = !!actMap.get("snorkel_guide"), dChk = !!actMap.get("snorkel_diy");
+    const snkMode = (gChk && dChk) ? "both" : (gChk ? "guided" : (dChk ? "diy" : "none"));
+    state.choices.snorkel = snkMode;
+    document.getElementById("snkBtnBoth").className   = "toggle-btn" + (snkMode === "both"   ? " active-aqua" : "");
+    document.getElementById("snkBtnGuided").className = "toggle-btn" + (snkMode === "guided" ? " active" : "");
+    document.getElementById("snkBtnDiy").className    = "toggle-btn" + (snkMode === "diy"    ? " active" : "");
+    document.getElementById("snkBtnNone").className   = "toggle-btn" + (snkMode === "none"   ? " active-coral" : "");
+
+    // Sync Slide 7 Bio Bay controls & cards
+    const bioActive = !!actMap.get("bio_bay") && state.bioMode !== "none";
+    const bioUiMode = !bioActive ? "none" : (state.bioMode === "pickup" ? "pickup" : "self");
+    document.getElementById("s7BioSelf").className   = "toggle-btn" + (bioUiMode === "self"   ? " active" : "");
+    document.getElementById("s7BioPickup").className = "toggle-btn" + (bioUiMode === "pickup" ? " active-aqua" : "");
+    document.getElementById("s7BioSkip").className   = "toggle-btn" + (bioUiMode === "none"   ? " active-coral" : "");
+    document.getElementById("s7CardSelf").className   = "card amber-border selectable" + (bioUiMode === "self" ? " selected-choice" : "");
+    document.getElementById("s7CardPickup").className = "card green-border selectable" + (bioUiMode === "pickup" ? " selected-choice" : "");
+    document.getElementById("s7IndSelf").textContent   = bioUiMode === "self" ? "✓ Selected" : "Click to Select";
+    document.getElementById("s7IndPickup").textContent = bioUiMode === "pickup" ? "✓ Selected" : "Click to Select";
+    const bioActCost = bioActive ? getActivityPrice(DEFAULT_ACTIVITIES.find(x => x.id === "bio_bay")) : 0;
+    document.getElementById("s7BioImpactBox").innerHTML = bioUiMode === "pickup"
+      ? `<strong>Active: Option B (w/ Hotel Pickup — ${fmt(bioActCost)}):</strong> Guarantees your ride home from Fajardo late at night (+$300 vs. Self-Drive). Zero late-night UberXL stress!`
+      : (bioUiMode === "self"
+        ? `<strong>Active: Option A (Self-Drive — ${fmt(bioActCost)}):</strong> Saves <strong>$300</strong> upfront vs. Pickup — pair with a 2-Day Rental Car on Slide 11 or pre-book a return van!`
+        : `<strong>Active: Skipped Bio Bay ($0):</strong> Frees up <strong>$425–$725</strong> in the family pool (${fmt(425/5)}–${fmt(725/5)} per person)!`);
+
+    // Sync Slide 8 Old San Juan
+    const osjChk = !!actMap.get("osj_forts");
+    const osjUi = !osjChk ? "none" : state.choices.osj;
+    document.getElementById("s8OsjDiy").className    = "toggle-btn" + (osjUi === "diy"    ? " active-aqua" : "");
+    document.getElementById("s8OsjGuided").className = "toggle-btn" + (osjUi === "guided" ? " active" : "");
+    document.getElementById("s8OsjNone").className   = "toggle-btn" + (osjUi === "none"   ? " active-coral" : "");
+    document.getElementById("s8CardDiy").className    = "card selectable" + (osjUi === "diy" ? " selected-choice" : "");
+    document.getElementById("s8CardGuided").className = "card selectable" + (osjUi === "guided" ? " selected-choice" : "");
+    document.getElementById("s8IndDiy").textContent    = osjUi === "diy" ? "✓ Selected" : "Click to Select";
+    document.getElementById("s8IndGuided").textContent = osjUi === "guided" ? "✓ Selected" : "Click to Select";
+    const osjCostNow = osjChk ? getActivityPrice(DEFAULT_ACTIVITIES.find(x => x.id === "osj_forts")) : 0;
+    document.getElementById("s8OsjActiveCost").textContent = fmt(osjCostNow);
+    document.getElementById("s8OsjActiveSub").textContent = osjUi === "guided" ? "Guided Walk (~$54/pp × 5)" : (osjUi === "diy" ? "DIY NPS Pass: $10/pp × 5 (valid 24 hrs)" : "Skipped ($0 in cap)");
+
+    // Sync Slide 9 El Yunque
+    const eyChk = !!actMap.get("el_yunque");
+    const eyUi = !eyChk ? "none" : state.choices.elYunque;
+    document.getElementById("s9EyDiy").className   = "toggle-btn" + (eyUi === "diy"         ? " active-aqua" : "");
+    document.getElementById("s9EyStd").className   = "toggle-btn" + (eyUi === "standard"    ? " active" : "");
+    document.getElementById("s9EySlide").className = "toggle-btn" + (eyUi === "waterslides" ? " active" : "");
+    document.getElementById("s9EyNone").className  = "toggle-btn" + (eyUi === "none"        ? " active-coral" : "");
+    document.getElementById("s9CardDiy").className   = "card selectable" + (eyUi === "diy" ? " selected-choice" : "");
+    document.getElementById("s9CardStd").className   = "card selectable" + (eyUi === "standard" ? " selected-choice" : "");
+    document.getElementById("s9CardSlide").className = "card sky-border selectable" + (eyUi === "waterslides" ? " selected-choice" : "");
+    document.getElementById("s9IndDiy").textContent   = eyUi === "diy" ? "✓ Selected" : "Click to Select";
+    document.getElementById("s9IndStd").textContent   = eyUi === "standard" ? "✓ Selected" : "Click to Select";
+    document.getElementById("s9IndSlide").textContent = eyUi === "waterslides" ? "✓ Selected" : "Click to Select";
+
+    // Sync Slide 10 Split Tracks
+    const spaChk = !!actMap.get("girls_spa");
+    const spaUi = !spaChk ? "none" : state.choices.spa;
+    document.getElementById("s10SpaPass").className   = "toggle-btn" + (spaUi === "pass"   ? " active" : "");
+    document.getElementById("s10SpaBundle").className = "toggle-btn" + (spaUi === "bundle" ? " active-aqua" : "");
+    document.getElementById("s10SpaDirect").className = "toggle-btn" + (spaUi === "direct" ? " active" : "");
+    document.getElementById("s10SpaNone").className   = "toggle-btn" + (spaUi === "none"   ? " active-coral" : "");
+    const spaNow = spaChk ? getActivityPrice(DEFAULT_ACTIVITIES.find(x => x.id === "girls_spa")) : 0;
+    document.getElementById("s10SpaActiveNote").textContent = spaUi === "none" ? "Skipped ($0)" : `Active Girls' Spa: ${fmt(spaNow)} total (×3)`;
+
+    const boyBacChk = !!actMap.get("boys_bacardi");
+    const boyFishChk = !!actMap.get("fishing_opt");
+    const boyUi = boyFishChk ? "fishing" : (boyBacChk ? (state.choices.boys === "legacy" ? "legacy" : "mixology") : "none");
+    document.getElementById("s10BoyLegacy").className = "toggle-btn" + (boyUi === "legacy"   ? " active" : "");
+    document.getElementById("s10BoyMix").className    = "toggle-btn" + (boyUi === "mixology" ? " active-aqua" : "");
+    document.getElementById("s10BoyFish").className   = "toggle-btn" + (boyUi === "fishing"  ? " active" : "");
+    document.getElementById("s10BoyNone").className   = "toggle-btn" + (boyUi === "none"     ? " active-coral" : "");
+    const boyNow = boyFishChk ? getActivityPrice(DEFAULT_ACTIVITIES.find(x => x.id === "fishing_opt")) : (boyBacChk ? getActivityPrice(DEFAULT_ACTIVITIES.find(x => x.id === "boys_bacardi")) : 0);
+    document.getElementById("s10BoyActiveNote").textContent = boyUi === "none" ? "Neither selected ($0)" : (boyUi === "fishing" ? `Active Boys': Half-Day Fishing (${fmt(boyNow)}/boat est.)` : `Active Boys': Casa BACARDÍ ${boyUi === "legacy" ? "Legacy" : "Mixology"} (${fmt(boyNow)} total)`);
+
+    document.getElementById("s10CombinedTotal").textContent = fmt(spaNow + boyNow);
+    document.getElementById("s10CombinedSub").textContent = `Girls' Spa (${fmt(spaNow)}) + Boys' Track (${fmt(boyNow)})`;
+    document.getElementById("s10ChkBigNight").checked = !!actMap.get("big_night_osj");
+
+    // Slide 16 Checklist
+    document.getElementById("checklistContainer").innerHTML = DEFAULT_CHECKLIST.map(c => {
+      const done = !!checklistState[c.id];
+      return `<label class="act-item ${done ? "checked" : ""}" style="cursor:pointer;">
+        <input type="checkbox" ${done ? "checked" : ""} onchange="toggleChecklist('${c.id}', this.checked)" />
+        <div class="act-body">
+          <div style="font-size:0.74rem;font-weight:800;color:var(--aqua);text-transform:uppercase;">${c.owner}</div>
+          <div style="font-size:0.86rem;${done ? "text-decoration:line-through;color:var(--dim);" : ""}">${c.text}</div>
+        </div>
+      </label>`;
+    }).join("");
+  }
+
+  function persistAndRender(opts = {}) {
+    localStorage.setItem(STORAGE_KEY_LIVE, JSON.stringify(state));
+    renderAll(opts);
+  }
+  window.persistAndRender = persistAndRender;
+
+  // To-Do handlers (skip table re-render on typing so cursor focus stays put!)
+  window.setTodoActual = function(id, kind, rawVal) {
+    const val = rawVal === "" ? null : parseFloat(rawVal);
+    state.todos[id].actual = (val === null || Number.isNaN(val)) ? null : val;
+    if (kind === "rental_day" && val !== null && !Number.isNaN(val)) {
+      state.transit.dailyRate = val;
+    }
+    persistAndRender({ skipTodoRebuild: true });
+  };
+  window.setTodoNote = function(id, txt) {
+    state.todos[id].note = txt;
+    localStorage.setItem(STORAGE_KEY_LIVE, JSON.stringify(state));
+  };
+  window.toggleTodoDone = function(id, checked) {
+    state.todos[id].done = checked;
+    persistAndRender();
+  };
+  window.resetOverridesOnly = function() {
+    state.todos = deepClone(DEFAULT_TODOS);
+    state.transit.dailyRate = DEFAULT_STATE.transit.dailyRate;
+    persistAndRender();
+    toast("Cleared quote overrides — back to baseline estimates!");
+  };
+
+  window.toggleAct = function(id, checked) {
+    const found = state.activities.find(a => a.id === id);
+    if (found) found.checked = checked; else state.activities.push({ id, checked });
+    persistAndRender();
+  };
+  function setActChecked(id, checked) {
+    const found = state.activities.find(a => a.id === id);
+    if (found) found.checked = checked; else state.activities.push({ id, checked });
+  }
+  window.setBioMode = function(mode) {
+    state.bioMode = mode;
+    setActChecked("bio_bay", mode !== "none");
+    persistAndRender();
+    toast(mode === "none" ? "Bio Bay skipped ($0)" : `Bio Bay set to ${mode === "pickup" ? "w/ Pickup ($725)" : "Self-Drive ($425)"}`);
+  };
+  window.setBioChoice = function(mode) { window.setBioMode(mode); };
+  window.setSnorkelMode = function(mode) {
+    state.choices.snorkel = mode;
+    setActChecked("snorkel_guide", mode === "both" || mode === "guided");
+    setActChecked("snorkel_diy",   mode === "both" || mode === "diy");
+    persistAndRender();
+    toast(`Snorkeling set to: ${mode.toUpperCase()}`);
+  };
+  window.setOsjChoice = function(mode) {
+    state.choices.osj = mode;
+    setActChecked("osj_forts", mode !== "none");
+    persistAndRender();
+    toast(mode === "none" ? "Old San Juan skipped ($0)" : `Old San Juan: ${mode === "guided" ? "Guided ($270)" : "DIY ($50)"}`);
+  };
+  window.setElYunqueChoice = function(mode) {
+    state.choices.elYunque = mode;
+    if (state.todos.el_yunque) state.todos.el_yunque.actual = null;
+    setActChecked("el_yunque", mode !== "none");
+    persistAndRender();
+    toast(mode === "none" ? "El Yunque skipped ($0)" : `El Yunque: ${mode} (${fmt(EL_YUNQUE_PRICES[mode])})`);
+  };
+  window.setSpaChoice = function(mode) {
+    state.choices.spa = mode;
+    if (state.todos.girls_spa) state.todos.girls_spa.actual = null;
+    setActChecked("girls_spa", mode !== "none");
+    persistAndRender();
+    toast(mode === "none" ? "Girls' Spa skipped ($0)" : `Girls' Spa: ${mode} (${fmt(SPA_PRICES[mode])})`);
+  };
+  window.setBoysChoice = function(mode) {
+    state.choices.boys = mode;
+    if (state.todos.boys_bacardi) state.todos.boys_bacardi.actual = null;
+    if (mode === "legacy" || mode === "mixology") {
+      setActChecked("boys_bacardi", true);
+      setActChecked("fishing_opt", false);
+    } else if (mode === "fishing") {
+      setActChecked("boys_bacardi", false);
+      setActChecked("fishing_opt", true);
+    } else {
+      setActChecked("boys_bacardi", false);
+      setActChecked("fishing_opt", false);
+    }
+    persistAndRender();
+    toast(mode === "none" ? "Boys' track: Neither ($0)" : `Boys' track: ${mode} (${fmt(BOYS_PRICES[mode])})`);
+  };
+  window.setRestaurant = function(key) { state.dinner.restaurant = key; persistAndRender(); };
+  window.setTransitMode = function(mode) { state.transit.mode = mode; persistAndRender(); };
+  window.toggleChecklist = function(id, checked) {
+    checklistState[id] = checked;
+    localStorage.setItem(STORAGE_KEY_CHK, JSON.stringify(checklistState));
+    renderAll();
+  };
+
+  window.saveAsStarter = function() {
+    baseline = deepClone(state);
+    localStorage.setItem(STORAGE_KEY_BASE, JSON.stringify(baseline));
+    toast("Saved as new Family Plan baseline (incl. filled quotes)!");
+  };
+  window.resetToDefault = function() {
+    state = deepClone(DEFAULT_STATE);
+    persistAndRender();
+    toast("Reset to initial agreed-upon v16 default plan!");
+  };
+
+  window.copyText = function(txt, msg) {
+    navigator.clipboard?.writeText(txt).then(() => toast(msg || "Copied!")).catch(() => toast("Copy failed — select manually."));
+  };
+  window.copySummary = function() {
+    const din = calcDinner(state.dinner.restaurant, state.dinner);
+    const tr = calcTransit();
+    const tStats = computeTodoStats();
+    const actMap = new Map(state.activities.map(x => [x.id, !!x.checked]));
+    let actBase = 0;
+    const names = [];
+    DEFAULT_ACTIVITIES.forEach(a => { if (actMap.get(a.id)) { actBase += getActivityPrice(a); names.push(a.title); } });
+    const grp = actBase + din.net;
+    const summary = [
+      "San Juan Family Trip — Plan Snapshot v16 (Jan 30 – Feb 4, 2027)",
+      `Rooms: #3144155702 (1 King) + #3138387551 (2 Doubles, Brooklyn added) | 600k pts ($0 cash)`,
+      `Cash Budget: ${fmt(state.masterBudget)} | Flights: AA SEEHBW ($1,577.50) + ORD $120 | Travel Costs: ${tr.label} (${fmt(tr.active)})`,
+      `Dinner: ${din.r.name} | ${state.dinner.apps} apps, ${state.dinner.drinksPerAdult} drinks/adult (${fmtExact(din.r.drinkPrice)}/ea), ${state.dinner.entreeTier} -> ${fmt(din.net)} net`,
+      `Bio Bay: ${state.bioMode === "pickup" ? "w/ Pickup" : "Self-Drive"} (${fmt(getActivityPrice(DEFAULT_ACTIVITIES.find(x=>x.id==="bio_bay")))})`,
+      `Group Total: ${fmt(grp)} vs. $2,000 group limit (${grp > 2000 ? "+" + fmt(grp-2000) + " OVER" : fmt(2000-grp) + " under"})`,
+      `To-Do Quote Tracker: ${tStats.done}/${tStats.total} verified (${tStats.open} left)`,
+      `Checked Items: ${names.join(", ")}`
+    ].join("\n");
+    copyText(summary, "Discord trip summary copied!");
+  };
+
+  window.openPlanModal = function() {
+    document.getElementById("jsonTextarea").value = JSON.stringify(state, null, 2);
+    document.getElementById("planModal").classList.add("open");
+  };
+  window.closePlanModal = function() {
+    document.getElementById("planModal").classList.remove("open");
+  };
+  window.downloadJson = function() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "san_juan_family_plan_v16.json";
+    a.click();
+    toast("Downloaded san_juan_family_plan_v16.json");
+  };
+  window.importJsonFromBox = function() {
+    try {
+      const parsed = JSON.parse(document.getElementById("jsonTextarea").value);
+      if (!parsed || typeof parsed !== "object" || !parsed.dinner || !parsed.transit || !Array.isArray(parsed.activities)) {
+        toast("Invalid plan JSON — missing dinner, transit, or activities.");
+        return;
+      }
+      state = normalizeState(parsed);
+      persistAndRender();
+      closePlanModal();
+      toast("Loaded JSON into live deck!");
+    } catch {
+      toast("JSON syntax error — check pasted text.");
+    }
+  };
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Slide Navigation
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  window.currentSlide = 0;
+
+
+  function renderProgressSegs() {
+    const wrap = document.getElementById("progressSegs");
+    if (!wrap) return;
+    wrap.style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
+    wrap.innerHTML = slides.map((s, i) => {
+      const cls = i === currentSlide ? "current" : (i < currentSlide ? "passed" : "");
+      const title = s.dataset.title || `Slide ${i + 1}`;
+      return `<button type="button" class="prog-seg ${cls}" onclick="goSlide(${i})" title="Slide ${i + 1}: ${title.replace(/"/g, '&quot;')}" aria-label="Go to slide ${i + 1}: ${title.replace(/"/g, '&quot;')}"${i === currentSlide ? ' aria-current="page"' : ''}>${i + 1}</button>`;
+    }).join("");
+  }
+
+  function buildJumpList() {
+    document.getElementById("jumpList").innerHTML = slides.map((s, i) => `
+      <button class="jump-item ${i === currentSlide ? "active" : ""}" onclick="goSlide(${i}); toggleDrawer();">
+        <span><span class="jump-num">${String(i+1).padStart(2,"0")}</span> ${s.dataset.title || ("Slide " + (i+1))}</span>
+        <span style="color:var(--dim);">→</span>
+      </button>
+    `).join("");
+  }
+
+  window.goSlide = function(idx) {
+    const next = Math.max(0, Math.min(slides.length - 1, idx));
+    slides[currentSlide].classList.remove("active");
+    currentSlide = next;
+    slides[currentSlide].classList.add("active");
+    document.getElementById("slideCounter").textContent = `${currentSlide + 1} / ${slides.length}`;
+    renderProgressSegs();
+    document.getElementById("prevBtn").disabled = currentSlide === 0;
+    document.getElementById("nextBtn").disabled = currentSlide === slides.length - 1;
+    buildJumpList();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  window.toggleDrawer = function() {
+    buildJumpList();
+    document.getElementById("drawerBackdrop").classList.toggle("open");
+  };
+
+  document.addEventListener("keydown", (e) => {
+    if (["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName)) return;
+    if (e.key === "ArrowRight") goSlide(currentSlide + 1);
+    if (e.key === "ArrowLeft")  goSlide(currentSlide - 1);
+    if (e.key === "Escape") {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      closePlanModal();
+    }
+  });
+
+
+  const CHANGELOG_DATA = {
+    v15: [
+      "Switched charts to <strong>high-contrast colors</strong> (blue, yellow, purple, orange, pink, green) so nothing blends together.",
+      "Added crisp dividers between stacked bar segments."
+    ],
+    v14: [
+      "Turned the bottom progress bar into <strong>16 numbered quick-jump buttons</strong> with hover titles."
+    ],
+    v13: [
+      "Added the purple <strong>Total Trip Cost</strong> pill at the top to show full trip value vs. cash paid.",
+      "Added the Slide 1 <strong>In-a-Pinch Cheat Sheet</strong> (confirmations, phones, address) &amp; this Version History dropdown."
+    ],
+    v12: [
+      "Added two dedicated <strong>Master Budgeteer</strong> slides (Slides 3 &amp; 4) with live SVG Donut &amp; Stacked Bar charts.",
+      "Split dinner net spend cleanly into <strong>Food</strong> vs. adult <strong>Drinks</strong> inside the $6K view.",
+      "Added ranked <strong>Activities Sub-Breakdown</strong>, <strong>Amex Value Saved</strong> waterfall, and 1-click <strong>Quick Squeeze Levers</strong>."
+    ],
+    v11: [
+      "Flipped math top-down to an editable <strong>$6,000 Our Cash Budget</strong> (Admin target for Daniel &amp; Jessica).",
+      "Derived the Family Pool (~$4,127.50 / ~$165/pp/day default) dynamically from flights, ORD &amp; active PR transit.",
+      "Updated wallets and top-bar pills to reflect live remaining budget health."
+    ],
+    v10: [
+      "Added interactive selectors &amp; clickable option cards across <strong>Slides 6–10</strong> (Snorkel, Bio Bay, OSJ, El Yunque, Split Tracks).",
+      "Added live <strong>Decision Strip</strong> across activity slides showing $2,000 cap &amp; pool-left impact.",
+      "Upgraded Slide 13 App Blueprint with <strong>Paper-Doll Avatars</strong>, <code>Per Plan</code> / check-in pills &amp; Dual-Scope Sports Ticker."
+    ],
+    v9: [
+      "Verified <strong>Vianda drinks menu</strong> ($16–$19 cocktails, $18 avg default; $8 NA) &amp; <strong>Resy Credit badges</strong> on both venues.",
+      "Added orange dashed <strong>TO-DO • VERIFY PRICE</strong> signage + dedicated Slide 15 live quote-override tracker.",
+      "Synced filled real quotes &amp; confirmation notes directly into Export/Import Plan JSON."
+    ],
+    v8: [
+      "Built standalone zero-dependency HTML deck locking confirmed rooms (<code>#3144155702</code> / <code>#3138387551</code>) &amp; canceled cash stay (<code>#1587486876</code>).",
+      "Added interactive <strong>Vianda vs. Casita Miramar</strong> dinner calculator (apps, drinks, tip, Resy) + non-swimmer snorkeling reassurance.",
+      "Added <strong>No-Rental UberXL vs. 2-Day/5-Night Rental + Parking</strong> comparison &amp; portable Plan JSON modal."
+    ],
+    v7: [
+      "Introduced checkable <strong>Family Activity Matrix</strong> ($2,030 baseline vs. $2,000 limit).",
+      "Added restaurant sticker-price vs. tax+tip breakdown table comparing El Jibarito, Bagua, Casita Miramar &amp; Vianda.",
+      "Drafted initial signage badges for key decisions &amp; Amex credits."
+    ],
+    v6: [
+      "Mapped split-group afternoon concept: <strong>Girls' Spa</strong> vs. <strong>Boys' Rum Tour / Fishing</strong>.",
+      "Added <strong>Choice A</strong> kid savings (+$100/kid) and early companion app brainstorm (receipts, payback, gifts)."
+    ],
+    v5: [
+      "Evaluated Amex MR → Hilton Honors 1:2.6 transfer bonus (600,600 pts) to wipe out <strong>Caribe Hilton</strong> room cash rates.",
+      "Mapped 5th Night Free reward math for two 5-night rooms vs. cash backup booking."
+    ],
+    v4: [
+      "Clustered island activities geographically: Old San Juan + Cataño ferry west, <strong>El Yunque + Fajardo Bio Bay</strong> east.",
+      "Flagged late-night Fajardo rideshare scarcity &amp; Winter/Spring Bio Bay schedule shift."
+    ],
+    v3: [
+      "Locked American Airlines flights (<code>SEEHBW</code>, ORD ↔ SJU) &amp; $120 ORD drive/park baseline.",
+      "Narrowed passport-free U.S./territory shortlist to San Juan, PR (Caribe Hilton)."
+    ],
+    v2: [
+      "Established initial <strong>$150/person/day</strong> budget pool ($3,750 for 5 people × 5 days) &amp; $2,000 activity cap concept."
+    ],
+    v1: [
+      "Initial San Juan family trip pitch deck: Jan 30 – Feb 4, 2027 dates, 5 travelers &amp; rough wish list."
+    ]
+  };
+  window.renderChangelog = function(ver) {
+    const el = document.getElementById("changelogContent");
+    if (!el) return;
+    const bullets = CHANGELOG_DATA[ver] || [];
+    el.innerHTML = `<ul class="clean" style="margin:0;">${bullets.map(b => `<li>${b}</li>`).join("")}</ul>`;
+  };
+
+  renderChangelog('v15');
+  renderAll();
+  goSlide(0);
+})();
+</script>
+</body>
+</html>
