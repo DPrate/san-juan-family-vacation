@@ -1,9 +1,9 @@
-# San Juan Family Trip Companion App — Living Design Document (v1.1)
+# San Juan Family Trip Companion App — Living Design Document (v1.2)
 
 **Trip:** Prate Family Vacation · Caribe Hilton, San Juan, PR (`Jan 30 – Feb 4, 2027`, 5 nights)\
 **Travelers (5):** Daniel, Jessica, Brooklyn (22), Colton (19), Athena (16)\
 **Builders:** Daniel & Colton (Cursor Pro + Git/Sourcetree)\
-**Source Baseline:** `data/trip-plan.baseline.json` (exported from `v16` deck, `$6,000` Cash Budget)
+**Source Baseline:** `data/trip-plan-baseline.json` (exported from `v16` deck, `$6,000` Cash Budget)
 
 ---
 
@@ -73,7 +73,7 @@ A lightweight, mobile-friendly companion web app that turns our trip planning de
 
 ### 4.4 Plan Portability (JSON Sync)
 
-* Export/import compatible with `data/trip-plan.baseline.json`. Importing updates live state; **Reset to Default** restores baseline.
+* Export/import compatible with `data/trip-plan-baseline.json`. Importing updates live state; **Reset to Default** restores baseline.
 
 ### 4.5 Interactive Dinner & Travel Cost Calculators
 
@@ -114,3 +114,23 @@ A lightweight, mobile-friendly companion web app that turns our trip planning de
 * **Milestone 2:** v1.5 email magic-link auth + shared persistence + Admin queue.
 * **Milestone 3:** v2 dual-scope ticker, celebrations, check-in pills, chat, **Arcade + Turtle Dodge**.
 * **Milestone 4:** v2.5 4-layer avatars, Championship Belts, **Snap Map**, and extra Arcade games.
+
+---
+
+## 9. Commit Message Standard (Designer & Cursor Handoff)
+
+Whenever Gemini (as designer) or Cursor drafts a commit message for this repository, follow this exact structure so history stays consistent across chats:
+
+```text
+<type>: <short summary>
+
+### Summary
+<1–2 sentences explaining why this change exists and what it affects.>
+
+### Changes
+* **<Area> (`<path>`):** <What and changed why.>
+```
+
+* Allowed types: feat:, fix:, chore:, docs:, refactor:, test:, style:
+* Optional sections: ### Contents (for initial/snapshot imports) or ### Notes / Follow-ups
+* Privacy guardrail: Never include confirmation numbers, credentials, payment details, or API keys in commit messages.
